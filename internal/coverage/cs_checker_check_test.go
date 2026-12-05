@@ -119,6 +119,32 @@ func TestCsCheckerCheckMkdirFails(t *testing.T) {
 	}
 }
 
+// TestCsCheckerCheckCreateFails covers the coverage-dir creation error branch:
+// dotnet is on PATH and .tsma is a read-only directory without a coverage
+// subdir, so clearing succeeds (nothing to remove) but MkdirAll cannot create
+// .tsma/coverage.
+func TestCsCheckerCheckCreateFails(t *testing.T) {
+	if os.Geteuid() == 0 {
+		t.Skip("root ignores directory permissions")
+	}
+	proj := fakeDotnet(t, "exit 0\n")
+	tsmaDir := filepath.Join(proj, ".tsma")
+	if err := os.Mkdir(tsmaDir, 0o555); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = os.Chmod(tsmaDir, 0o755) })
+
+	c := &CsChecker{}
+	_, err := c.Check(proj, mkMatch("App.Tests/CalculatorTests.cs"),
+		&model.Function{File: "App/Calculator.cs", StartLine: 5, EndLine: 5})
+	if err == nil {
+		t.Fatal("expected error when .tsma/coverage cannot be created")
+	}
+	if !strings.Contains(err.Error(), "create .tsma coverage dir") {
+		t.Errorf("expected 'create .tsma coverage dir' error, got: %v", err)
+	}
+}
+
 // TestCsCheckerCheckParseFails covers the parseCobertura error branch: dotnet
 // writes a report file that is found but contains malformed XML.
 func TestCsCheckerCheckParseFails(t *testing.T) {
