@@ -20,11 +20,27 @@ Validated on a real project (527 functions): 246 reached 100% (PASS), 281 accept
 npx skills add park-jun-woo/tsma
 ```
 
-## Install
+## Build the Yongol CLI
+
+Use Go 1.27.4 or later and a local build of `yongl` with manifest inheritance.
+Keep `tsma` and `reins` in sibling directories under `park-jun-woo/` and the
+Toulmin checkout at `../../toulminhq/toulmin` relative to this repository.
+Run from the tsma root. Regeneration replaces the output directory.
 
 ```bash
-go install github.com/park-jun-woo/tsma/cmd/tsma@latest
+yongl check yongol
+yongl gen yongol artifacts
+(cd artifacts/backend && go build -o ../tsma ./cmd/tsma)
+export PATH="$PWD/artifacts:$PATH"
+tsma --help
 ```
+
+The [manifest](yongol/manifest.yaml) inherits the reins commands and workflows.
+[Gate.md](yongol/cli/services/quest/Gate.md) defines the required `제출 통과`
+case for both `submit` and `loop`. The [Go bindings](pkg/domain/) run the
+detectors on the prepared measurement and translate the recorded judgment
+into findings and retry feedback. The earlier `cmd/tsma` entry point remains
+available for comparison.
 
 ## How it works
 

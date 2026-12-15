@@ -1,0 +1,12 @@
+extends: ../../reins/yongol
+apiVersion: yongol/v1
+kind: Project
+metadata:
+  name: tsma
+roles: []
+backend:
+  module: github.com/park-jun-woo/tsma/generated
+  controller: opencli
+  tango: en
+frontend:
+  enabled: false

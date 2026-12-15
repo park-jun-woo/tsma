@@ -13,3 +13,5 @@
 /tsma-results.jsonl
 # 테스트 픽스처(로컬 전용)
 /testdata/
+
+/artifacts/
