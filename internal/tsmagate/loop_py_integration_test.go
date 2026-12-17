@@ -1,5 +1,5 @@
 //ff:func feature=gate type=test lang=python
-//ff:what Python loop e2e (Phase005b §5/§7): drives the real cli.NewQuestCmd tree with a stub backend (llm.CallFunc) through scan→loop against a temp pytest fixture, proving the Python D5 pipeline converges non-invasively. Scenario 1: a full-coverage test PASSes one-shot. Scenario 2: a partial (one-branch) test FAILs on branch coverage, then a full test PASSes — the feedback loop converges. Uses the real ast indexer, content matcher, sys.path-injected .tsma/test backing, and coverage.py branch measurement. Skipped when python3/pytest/coverage are absent.
+//ff:what Python loop e2e (Phase005b §5/§7): drives the real generated CLI with a stub backend (llm.CallFunc) through scan→loop against a temp pytest fixture, proving the Python D5 pipeline converges non-invasively. Scenario 1: a full-coverage test PASSes one-shot. Scenario 2: a partial (one-branch) test FAILs on branch coverage, then a full test PASSes — the feedback loop converges. Uses the real ast indexer, content matcher, sys.path-injected .tsma/test backing, and coverage.py branch measurement. Skipped when python3/pytest/coverage are absent.
 package tsmagate
 
 import (
@@ -60,12 +60,11 @@ func TestPyLoop_FullCoverageOneShot(t *testing.T) {
 		calls++
 		return pyClassifyFullTest, nil
 	})
-	opts := loopOpts(backend)
 
-	if _, err := runTsma(t, opts, session, out, "scan", root); err != nil {
+	if _, err := runTsma(t, backend, session, out, "scan", root); err != nil {
 		t.Fatalf("scan: %v", err)
 	}
-	got, err := runTsma(t, opts, session, out, "loop")
+	got, err := runTsma(t, backend, session, out, "loop")
 	if err != nil {
 		t.Fatalf("loop: %v", err)
 	}
@@ -109,12 +108,11 @@ func TestPyLoop_ImportSideEffectModule(t *testing.T) {
 			"    assert greet(\"a\") == \"hi a\"\n" +
 			"    assert greet(\"\") == \"hi\"\n", nil
 	})
-	opts := loopOpts(backend)
 
-	if _, err := runTsma(t, opts, session, out, "scan", root); err != nil {
+	if _, err := runTsma(t, backend, session, out, "scan", root); err != nil {
 		t.Fatalf("scan: %v", err)
 	}
-	got, err := runTsma(t, opts, session, out, "loop")
+	got, err := runTsma(t, backend, session, out, "loop")
 	if err != nil {
 		t.Fatalf("loop: %v", err)
 	}
@@ -140,12 +138,11 @@ func TestPyLoop_PartialThenFullConverges(t *testing.T) {
 		}
 		return pyClassifyFullTest, nil // retry covers the missing branch
 	})
-	opts := loopOpts(backend)
 
-	if _, err := runTsma(t, opts, session, out, "scan", root); err != nil {
+	if _, err := runTsma(t, backend, session, out, "scan", root); err != nil {
 		t.Fatalf("scan: %v", err)
 	}
-	got, err := runTsma(t, opts, session, out, "loop")
+	got, err := runTsma(t, backend, session, out, "loop")
 	if err != nil {
 		t.Fatalf("loop: %v", err)
 	}

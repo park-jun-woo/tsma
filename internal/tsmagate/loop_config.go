@@ -1,5 +1,5 @@
 //ff:func feature=gate type=helper control=sequence
-//ff:what LoopOptions: tsma의 generate→gate→retry 루프 설정값을 구성한다. DefaultModel(claude:sonnet, CLI 로그인이라 키 불필요)·System(완전한 _test.go만 출력, 펜스/산문 금지)·RuleSystem(tests-must-pass/branch-coverage-below-100 RootCause별 코칭). Escalate는 2차로 비활성(nil), EscalateOn은 능력한계 신호(커버리지 미달)만 표시해 추후 승급 대비. main이 cli.Options{Loop}에 끼운다(테스트는 LLM 필드에 stub 주입).
+//ff:what LoopOptions: tsma의 generate→gate→retry 루프 설정값을 구성한다. DefaultModel(claude:sonnet, CLI 로그인이라 키 불필요)·System(완전한 _test.go만 출력, 펜스/산문 금지)·RuleSystem(tests-must-pass/branch-coverage-below-100 RootCause별 코칭). Escalate는 2차로 비활성(nil), EscalateOn은 능력한계 신호(커버리지 미달)만 표시해 추후 승급 대비. pkg/domain.Bind가 루프에 전달한다(테스트는 LLM 필드에 stub 주입).
 
 package tsmagate
 

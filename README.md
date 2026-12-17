@@ -135,9 +135,7 @@ The agent sees exactly which lines to cover, fixes the test, and submits again.
 
 ## Gate architecture
 
-The judgment layer is *declared*, not hand-coded. `internal/tsmagate/gate.md` — a [TANGEUL](https://github.com/park-jun-woo/reins) judgment document — declares the **topology** of the gate's 15 rules: which are rebuttals, what each invalidates, and the single exclusion edge (a failing test supersedes the coverage check). The rule predicates themselves are unchanged Go functions bound to the document by symbol, and the side-effect pipeline (`Prepare`: run tests, measure branch coverage) stays in Go — only the judgment topology is declarative.
-
-This yields two cross-checking audit surfaces — `tsma rules` (rule ID · severity · description) and `gate.md` (topology · priority) — so an auditor can read *what fails, what escalates to review, and what supersedes what* in one document without reading code. Seeding, the side-effect pipeline, and authoring prompts remain Go by design (the reins boundary); moving them was never the goal — only the 15 rules' phase, level, and priority became a document.
+The generated CLI uses [Gate.md](yongol/cli/services/quest/Gate.md) for both submit and loop. The single claim is valid submission. Two FAIL counters and thirteen REVIEW counters attach to it. A failed test supersedes a coverage shortfall. The surviving trace supplies the facts and rule IDs used for retry feedback.
 
 ## Why some functions can't reach 100%
 

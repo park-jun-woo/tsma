@@ -1,41 +1,65 @@
 //ff:func feature=gate type=test
-//ff:what loop 통합테스트(§5 시나리오 1~4): 실제 cli.NewQuestCmd 트리에 stub backend(llm.CallFunc)를 주입해 scan→loop를 구동한다. 1) 완전커버 1회 PASS, 2) 부분→완전 2회 수렴, 3) 컴파일깨짐 MaxTries DONE(무한루프 없음), 4) --max-items 1로 1개만 처리. 네트워크/claude 서브프로세스 없이 결정론적(go test 서브프로세스만, 기존 prepare_test와 동일).
-
+//ff:what Exercise the generated TSMA CLI against a local deterministic model.
 package tsmagate
 
 import (
-	"bytes"
+	"encoding/json"
+	"errors"
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 
-	"github.com/park-jun-woo/reins/pkg/cli"
 	"github.com/park-jun-woo/reins/pkg/llm"
 	"github.com/park-jun-woo/reins/pkg/quest"
 )
 
-// runTsma builds a fresh tsma command tree (NewQuestCmd) with the given options
-// and runs one invocation against the session/out paths, returning combined
-// stdout+stderr. A fresh tree per call mirrors separate process invocations
-// (scan then loop) while sharing the on-disk session.
-func runTsma(t *testing.T, opts cli.Options, session, out string, args ...string) (string, error) {
+// Build once per fixture so scan and loop share only persisted session state.
+func runTsma(t *testing.T, backend llm.Backend, session, out string, args ...string) (string, error) {
 	t.Helper()
-	root := cli.NewQuestCmd("tsma", New(), opts)
-	var buf bytes.Buffer
-	root.SetOut(&buf)
-	root.SetErr(&buf)
-	full := append(append([]string{}, args...), "--session", session, "--out", out)
-	root.SetArgs(full)
-	err := root.Execute()
-	return buf.String(), err
-}
-
-// loopOpts returns the production LoopOptions with the stub backend injected, so
-// the test exercises the real C2 config (System/RuleSystem) but never touches a
-// network or the claude CLI.
-func loopOpts(backend llm.Backend) cli.Options {
-	lo := LoopOptions()
-	lo.LLM = backend
-	return cli.Options{Loop: lo}
+	dir := filepath.Dir(session)
+	bin := filepath.Join(dir, "tsma")
+	if args[0] == "scan" {
+		_, src, _, _ := runtime.Caller(0)
+		root := filepath.Join(filepath.Dir(src), "../..")
+		artifacts := filepath.Join(dir, "artifacts")
+		gen := exec.CommandContext(t.Context(), "yongl", "gen", "yongol", artifacts)
+		gen.Dir = root
+		if log, err := gen.CombinedOutput(); err != nil {
+			t.Fatalf("yongl gen: %v %s", err, log)
+		}
+		build := exec.CommandContext(t.Context(), "go", "build", "-o", bin, "./cmd/tsma")
+		build.Dir = filepath.Join(artifacts, "backend")
+		build.Env = append(os.Environ(), "GOWORK=off")
+		if log, err := build.CombinedOutput(); err != nil {
+			t.Fatalf("build: %v %s", err, log)
+		}
+	}
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		var req struct{ Messages []struct{ Content string } }
+		if json.NewDecoder(r.Body).Decode(&req) != nil || len(req.Messages) != 2 {
+			http.Error(w, "unexpected chat request", 400)
+			return
+		}
+		text, err := backend.Complete(req.Messages[0].Content, req.Messages[1].Content)
+		if err != nil {
+			http.Error(w, err.Error(), 500)
+			return
+		}
+		json.NewEncoder(w).Encode(map[string]any{"message": map[string]string{"content": text}})
+	}))
+	defer server.Close()
+	if args[0] == "loop" {
+		args = append(args, "--model", "ollama:fixture")
+	}
+	cmd := exec.CommandContext(t.Context(), bin, append(args, "--session", session, "--out", out)...)
+	cmd.Env = append(os.Environ(), "REINS_OLLAMA_URL="+server.URL)
+	data, err := cmd.CombinedOutput()
+	return string(data), err
 }
 
 const classifySrc = "package pkg\n\nfunc Classify(n int) string {\n\tif n > 0 {\n\t\treturn \"pos\"\n\t}\n\treturn \"nonpos\"\n}\n"
@@ -74,12 +98,11 @@ func TestLoop_FullCoverageOneShot(t *testing.T) {
 		calls++
 		return classifyFullTest, nil
 	})
-	opts := loopOpts(backend)
 
-	if _, err := runTsma(t, opts, session, out, "scan", root); err != nil {
+	if _, err := runTsma(t, backend, session, out, "scan", root); err != nil {
 		t.Fatalf("scan: %v", err)
 	}
-	got, err := runTsma(t, opts, session, out, "loop")
+	got, err := runTsma(t, backend, session, out, "loop")
 	if err != nil {
 		t.Fatalf("loop: %v", err)
 	}
@@ -105,12 +128,11 @@ func TestLoop_PartialThenFullConverges(t *testing.T) {
 		}
 		return classifyFullTest, nil // retry covers the missing branch
 	})
-	opts := loopOpts(backend)
 
-	if _, err := runTsma(t, opts, session, out, "scan", root); err != nil {
+	if _, err := runTsma(t, backend, session, out, "scan", root); err != nil {
 		t.Fatalf("scan: %v", err)
 	}
-	got, err := runTsma(t, opts, session, out, "loop")
+	got, err := runTsma(t, backend, session, out, "loop")
 	if err != nil {
 		t.Fatalf("loop: %v", err)
 	}
@@ -133,12 +155,11 @@ func TestLoop_BrokenCompileLocksDoneAtMaxTries(t *testing.T) {
 		calls++
 		return "package pkg\n\nthis is not valid go\n", nil
 	})
-	opts := loopOpts(backend)
 
-	if _, err := runTsma(t, opts, session, out, "scan", root); err != nil {
+	if _, err := runTsma(t, backend, session, out, "scan", root); err != nil {
 		t.Fatalf("scan: %v", err)
 	}
-	got, err := runTsma(t, opts, session, out, "loop")
+	got, err := runTsma(t, backend, session, out, "loop")
 	if err != nil {
 		t.Fatalf("loop: %v", err)
 	}
@@ -172,12 +193,11 @@ func TestLoop_MaxItemsCapsWork(t *testing.T) {
 		}
 		return betaTest, nil
 	})
-	opts := loopOpts(backend)
 
-	if _, err := runTsma(t, opts, session, out, "scan", root); err != nil {
+	if _, err := runTsma(t, backend, session, out, "scan", root); err != nil {
 		t.Fatalf("scan: %v", err)
 	}
-	got, err := runTsma(t, opts, session, out, "loop", "--max-items", "1")
+	got, err := runTsma(t, backend, session, out, "loop", "--max-items", "1")
 	if err != nil {
 		t.Fatalf("loop: %v", err)
 	}
@@ -186,5 +206,27 @@ func TestLoop_MaxItemsCapsWork(t *testing.T) {
 	}
 	if !strings.Contains(got, "processed 1 item(s)") {
 		t.Fatalf("expected 'processed 1 item(s)':\n%s", got)
+	}
+}
+
+func TestLoop_GenerationOutageLeavesItemPending(t *testing.T) {
+	root := classifyModule(t)
+	chdirTo(t, root)
+	session, out := sessionPaths(t)
+	calls := 0
+	backend := llm.CallFunc(func(system, user string) (string, error) {
+		calls++
+		return "", errors.New("offline")
+	})
+	if _, err := runTsma(t, backend, session, out, "scan", root); err != nil {
+		t.Fatal(err)
+	}
+	log, err := runTsma(t, backend, session, out, "loop")
+	if err == nil || calls != 3 || !strings.Contains(log, "operational outage") {
+		t.Fatalf("breaker: %d %v %s", calls, err, log)
+	}
+	s, err := quest.Load(session)
+	if err != nil || len(s.Items) != 1 || s.Items[0].Tries != 0 || s.Items[0].State != quest.TODO {
+		t.Fatalf("session: %v %+v", err, s)
 	}
 }

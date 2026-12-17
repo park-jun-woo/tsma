@@ -21,10 +21,11 @@ tsma indexes every function in a codebase, detects missing tests, measures branc
 ## Install
 
 ```bash
-go install github.com/park-jun-woo/tsma/cmd/tsma@latest
+yongl gen yongol artifacts
+(cd artifacts/backend && GOWORK=off go install ./cmd/tsma)
 ```
 
-**Prerequisites:** Go 1.22+. Optional: `tree-sitter` CLI for enhanced indexing (set `TSMA_TREE_SITTER` to override the binary path; without it tsma falls back to line-based indexing).
+**Prerequisites:** Go 1.27.4+, yongl and a sibling reins checkout. Optional: `tree-sitter` CLI for enhanced indexing (set `TSMA_TREE_SITTER` to override the binary path; without it tsma falls back to line-based indexing).
 
 ## Quick Start
 
@@ -102,17 +103,7 @@ tsma's gate has two severity levels. Run `tsma rules` to see the full catalog.
 
 ### Where the gate is declared
 
-The gate's **topology** — which rules are rebuttals, what each invalidates, and the single
-exclusion edge (`tests-must-pass` supersedes `branch-coverage-below-100`) — is declared in
-`internal/tsmagate/gate.md`, a [TANGEUL](https://github.com/park-jun-woo/reins) judgment
-document. Two audit surfaces stay in sync:
-
-- **`tsma rules` catalog** — each rule's ID, severity **level**, and description.
-- **`gate.md`** — each rule's **topology and priority** (general vs rebuttal, invalidates, excludes).
-
-Only the judgment topology is declarative. The `Prepare` step (run tests, measure branch
-coverage) stays in Go, and the rule predicates are unchanged Go functions bound to the document
-by symbol.
+The generated CLI uses [Gate.md](yongol/cli/services/quest/Gate.md) for both submit and loop. The single claim is valid submission. Two FAIL counters and thirteen REVIEW counters attach to it. A failed test supersedes a coverage shortfall. The surviving trace supplies the facts and rule IDs used for retry feedback.
 
 ## Key Insight: Coverage Feedback Changes Everything
 
