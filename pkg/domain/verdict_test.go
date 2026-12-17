@@ -19,13 +19,13 @@ func TestVerdict(t *testing.T) {
 	valid := graph.Rule(func(toulmin.Context, toulmin.Backing) (float64, any) { return 1, nil })
 	failure := graph.Counter(Violated).With(toulmin.InSpec{Name: "id", Value: "tests-must-pass"}).With(input).Level(toulmin.Fail)
 	failure.Attacks(valid)
-	if _, err := graph.Evaluate(ctx); err != nil {
+	if _, _, err := graph.Evaluate(ctx); err != nil {
 		t.Fatal(err)
 	}
 	if err := Verdict(ctx, backing); err == nil {
 		t.Fatal("accepted a judgment without evidence")
 	}
-	if _, err := graph.Evaluate(ctx, toulmin.EvalOption{Trace: true}); err != nil {
+	if _, _, err := graph.Evaluate(ctx, toulmin.EvalOption{Trace: true}); err != nil {
 		t.Fatal(err)
 	}
 	if err := Verdict(ctx, backing); err != nil {
