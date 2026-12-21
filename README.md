@@ -22,7 +22,7 @@ npx skills add park-jun-woo/tsma
 
 ## Build the Yongol CLI
 
-Use Go 1.27.4 or later and a local build of `yongl` with manifest inheritance.
+Use Go 1.27.5 or later and a local build of `yongl` with manifest inheritance.
 Keep `tsma` and `reins` in sibling directories under `park-jun-woo/` and the
 Toulmin checkout at `../../toulminhq/toulmin` relative to this repository.
 Run from the tsma root. Regeneration replaces the output directory.
@@ -37,7 +37,7 @@ tsma --help
 
 The [manifest](yongol/manifest.yaml) inherits the reins commands and workflows.
 [Gate.md](yongol/cli/services/quest/Gate.md) defines the required `제출 통과`
-case for both `submit` and `loop`. The [Go bindings](pkg/domain/) run the
+case for both `submit` and `loop`. The [Go bindings](yongol/cli/custom/pkg/domain/) run the
 detectors on the prepared measurement and translate the recorded judgment
 into findings and retry feedback. The earlier `cmd/tsma` entry point remains
 available for comparison.
@@ -227,3 +227,18 @@ If no `.tsmignore` exists, tsma uses built-in defaults only (`vendor/`, `.git/`,
 ## Related work
 
 [Diffblue Cover](https://www.diffblue.com/) uses reinforcement learning + symbolic execution to generate Java unit tests in a similar generate → verify → feedback loop. tsma takes the same core insight — deterministic verification driving iterative generation — but uses LLMs as the generator, works across Go/TypeScript/Python/Rust/Java/C#, and is open source.
+
+## 검증 정책 갱신
+
+[제출 사안](yongol/cli/services/quest/Gate.md)은 15개 반박의 보고 수준과 배제를 정합니다. [근거 판정](yongol/cli/services/tsmagate/Evidence.md)은 측정 실패, 누락 분기, 코드별 검출 횟수와 실패 우선순위를 다룹니다. [저장 사안](yongol/cli/services/tsmagate/Storage.md)은 테스트 파일을 확정해도 되는지 판단합니다. 실제 파일 반영과 원상 복구는 측정 트랜잭션 안에서 실행합니다.
+
+근거 또는 저장 사안을 고치면 저장소 루트에서 아래 순서로 갱신하세요. 기존 Go 파일이 있는 폴더에 직접 생성하지 않습니다.
+
+```bash
+ulimit -v 8000000
+d=$(mktemp -d)
+timeout 60 tango gen yongol/cli/services/tsmagate -t go -o "$d/tsmagate" &&
+cp "$d/tsmagate/"*.go yongol/cli/custom/pkg/internal/tsmagate/ &&
+timeout 60 yongl check yongol &&
+timeout 180 go test ./yongol/cli/custom/pkg/...
+```

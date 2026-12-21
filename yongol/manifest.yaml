@@ -5,7 +5,7 @@ metadata:
   name: tsma
 roles: []
 backend:
-  module: github.com/park-jun-woo/tsma/generated
+  module: github.com/park-jun-woo/tsma/yongol/cli/custom
   controller: opencli
   tango: ko
 frontend:
