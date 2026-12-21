@@ -1,10 +1,10 @@
-## tango:주제
+## tangdown:주제
 - 이 문서는 `tsmagate` 의 `Evidence` 이다
 
-## tango:참조
-- `판단` 은 `tangostd/expression` 에서 참조한다
+## tangdown:참조
+- `판단` 은 `tangstd/expression` 에서 참조한다
 
-## tango:규칙
+## tangdown:규칙
 - `측정 실패` 는 {value: 맥락["failed"]} 을 기준으로 하는 `판단`.`IsTrue` 쓰는 규칙이다
 - `분기 미달` 은 {value: 맥락["covered"]} 을 기준으로 하는 `판단`.`IsNotTrue` 쓰는 규칙이다
 - `측정 없음` 은 {value: 맥락["reported"]} 을 기준으로 하는 `판단`.`IsNotTrue` 쓰는 규칙이다
@@ -23,7 +23,7 @@
 - `TS-REFL-TS-002 검출` 은 {value: 맥락["counts"]["TS-REFL-TS-002"], target: 0} 을 기준으로 하는 `판단`.`IsGreaterThan` 쓰는 규칙이다
 - `TS-REFL-001 검출` 은 {value: 맥락["counts"]["TS-REFL-001"], target: 0} 을 기준으로 하는 `판단`.`IsGreaterThan` 쓰는 규칙이다
 
-## tango:사안
+## tangdown:사안
 - `FailedRun` 의 경우에
   1. `측정 실패` 는 일반 규칙이다
 - `CoverageGap` 의 경우에

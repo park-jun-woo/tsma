@@ -1,10 +1,10 @@
 //ff:type feature=gate type=model
-//ff:what TANGO bindings for the tsma submission gate
+//ff:what TANGDOWN bindings for the tsma submission gate
 package domain
 
-import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+import "github.com/tangine/tangine/go/pkg/tangine"
 
-var Funcs = toulmin.Registry{
+var Funcs = tangine.Registry{
 	"Bind": {Fn: Bind, Usage: `
 out:
   def: any

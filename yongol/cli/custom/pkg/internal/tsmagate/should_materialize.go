@@ -4,7 +4,7 @@ package tsmagate
 
 import (
 	"github.com/park-jun-woo/reins/pkg/quest"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // shouldMaterialize reports whether the loop's overlay measurement should be
@@ -14,7 +14,7 @@ import (
 // at those terminal states is the artifact committed; a mid-loop retry leaves the
 // source tree untouched (overlay only).
 func shouldMaterialize(m *measurement, it *quest.Item) bool {
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	ctx.Set("failed", m.TestFailed)
 	ctx.Set("reported", m.Report != nil)
 	ctx.Set("covered", m.Report != nil && m.Report.AllCovered)

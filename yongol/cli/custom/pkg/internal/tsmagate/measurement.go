@@ -6,7 +6,7 @@ package tsmagate
 import (
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/coverage"
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/smell"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // measurement is the decoded submission a Prepare run hands to the gate rules
@@ -47,8 +47,8 @@ type measurement struct {
 
 // Supply the measured report and counts. Evidence.md selects the applicable
 // detector, its threshold and exceptions before a diagnostic is formatted.
-func matches(m *measurement, g *toulmin.Graph) bool {
-	ctx := toulmin.NewContext()
+func matches(m *measurement, g *tangine.Graph) bool {
+	ctx := tangine.NewContext()
 	counts := map[string]any{}
 	for _, f := range m.Smells {
 		n, _ := counts[f.Rule].(int)

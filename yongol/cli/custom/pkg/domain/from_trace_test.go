@@ -7,14 +7,14 @@ import (
 	"testing"
 
 	"github.com/park-jun-woo/reins/pkg/quest"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestFromTrace(t *testing.T) {
-	row := toulmin.EvalResult{Verdict: -1, Trace: []toulmin.TraceEntry{
-		{Role: "counter", Activated: true, Level: toulmin.Review, Evidence: quest.Fact{Rule: "TS-REFL-001"}},
-		{Role: "counter", Activated: true, Level: toulmin.Fail, Evidence: quest.Fact{Rule: "tests-must-pass"}},
-		{Role: "counter", Activated: true, Excluded: true, Level: toulmin.Fail, Evidence: quest.Fact{Rule: "branch-coverage-below-100"}},
+	row := tangine.EvalResult{Verdict: -1, Trace: []tangine.TraceEntry{
+		{Role: "counter", Activated: true, Level: tangine.Review, Evidence: quest.Fact{Rule: "TS-REFL-001"}},
+		{Role: "counter", Activated: true, Level: tangine.Fail, Evidence: quest.Fact{Rule: "tests-must-pass"}},
+		{Role: "counter", Activated: true, Excluded: true, Level: tangine.Fail, Evidence: quest.Fact{Rule: "branch-coverage-below-100"}},
 	}}
 	v, err := fromTrace(row)
 	if err != nil || v.Outcome != quest.OutFail || v.RootCause != "tests-must-pass" || len(v.Facts) != 2 || !strings.Contains(v.Feedback, "+ TS-REFL-001:") {

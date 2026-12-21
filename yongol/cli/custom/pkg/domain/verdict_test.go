@@ -7,17 +7,17 @@ import (
 
 	"github.com/park-jun-woo/reins/pkg/gate"
 	"github.com/park-jun-woo/reins/pkg/quest"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestVerdict(t *testing.T) {
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	ctx.Set("gate", gate.Context{})
-	input := toulmin.InSpec{Name: "gate", Path: []string{"gate"}}
-	backing := toulmin.Backing{input, toulmin.InSpec{Name: "result", Path: []string{"judgments", "제출 통과"}}, toulmin.OutSpec{Name: "verdict", Path: []string{"verdict"}}}
-	graph := toulmin.NewGraph("제출 통과")
-	valid := graph.Rule(func(toulmin.Context, toulmin.Backing) (float64, any) { return 1, nil })
-	failure := graph.Counter(Violated).With(toulmin.InSpec{Name: "id", Value: "tests-must-pass"}).With(input).Level(toulmin.Fail)
+	input := tangine.InSpec{Name: "gate", Path: []string{"gate"}}
+	backing := tangine.Backing{input, tangine.InSpec{Name: "result", Path: []string{"judgments", "제출 통과"}}, tangine.OutSpec{Name: "verdict", Path: []string{"verdict"}}}
+	graph := tangine.NewGraph("제출 통과")
+	valid := graph.Rule(func(tangine.Context, tangine.Backing) (float64, any) { return 1, nil })
+	failure := graph.Counter(Violated).With(tangine.InSpec{Name: "id", Value: "tests-must-pass"}).With(input).Level(tangine.Fail)
 	failure.Attacks(valid)
 	if _, _, err := graph.Evaluate(ctx); err != nil {
 		t.Fatal(err)
@@ -25,13 +25,13 @@ func TestVerdict(t *testing.T) {
 	if err := Verdict(ctx, backing); err == nil {
 		t.Fatal("accepted a judgment without evidence")
 	}
-	if _, _, err := graph.Evaluate(ctx, toulmin.EvalOption{Trace: true}); err != nil {
+	if _, _, err := graph.Evaluate(ctx, tangine.EvalOption{Trace: true}); err != nil {
 		t.Fatal(err)
 	}
 	if err := Verdict(ctx, backing); err != nil {
 		t.Fatal(err)
 	}
-	got, err := toulmin.Arg[quest.Verdict](ctx, toulmin.Backing{toulmin.InSpec{Name: "verdict", Path: []string{"verdict"}}}, "verdict")
+	got, err := tangine.Arg[quest.Verdict](ctx, tangine.Backing{tangine.InSpec{Name: "verdict", Path: []string{"verdict"}}}, "verdict")
 	if err != nil || got.Outcome != quest.OutFail || got.RootCause != "tests-must-pass" || len(got.Facts) != 1 {
 		t.Fatalf("%+v, %v", got, err)
 	}

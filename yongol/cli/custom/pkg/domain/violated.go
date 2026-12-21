@@ -7,15 +7,15 @@ import (
 
 	"github.com/park-jun-woo/reins/pkg/gate"
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/tsmagate"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
-func Violated(ctx toulmin.Context, b toulmin.Backing) (float64, any) {
-	id, err := toulmin.Arg[string](ctx, b, "id")
+func Violated(ctx tangine.Context, b tangine.Backing) (float64, any) {
+	id, err := tangine.Arg[string](ctx, b, "id")
 	if err != nil {
 		return 1, err
 	}
-	g, err := toulmin.Arg[gate.Context](ctx, b, "gate")
+	g, err := tangine.Arg[gate.Context](ctx, b, "gate")
 	if err != nil {
 		return 1, err
 	}

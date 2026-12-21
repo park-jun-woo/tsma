@@ -1,13 +1,13 @@
-## tango:주제
+## tangdown:주제
 
 - 이 문서는 `quest` 의 `Gate` 이다
 
-## tango:참조
+## tangdown:참조
 
 - `domain` 는 `consumer/pkg/domain` 에서 참조한다
-- `expression` 는 `tangostd/expression` 에서 참조한다
+- `expression` 는 `tangstd/expression` 에서 참조한다
 
-## tango:규칙
+## tangdown:규칙
 
 - `valid submission` 는 {value: true} 을 기준으로 하는 `expression`.`IsTrue` 쓰는 규칙이다
 - `testsMustPass` 는 {id: "tests-must-pass", gate: 맥락["gate"]} 을 기준으로 하는 `domain`.`Violated` 쓰는 규칙이다
@@ -26,7 +26,7 @@
 - `rsTransmuteInTest` 는 {id: "TS-REFL-RS-002", gate: 맥락["gate"]} 을 기준으로 하는 `domain`.`Violated` 쓰는 규칙이다
 - `rsPtrInTest` 는 {id: "TS-REFL-RS-003", gate: 맥락["gate"]} 을 기준으로 하는 `domain`.`Violated` 쓰는 규칙이다
 
-## tango:사안
+## tangdown:사안
 
 - `제출 통과` 의 경우에
   1. `valid submission` 는 일반 규칙이다

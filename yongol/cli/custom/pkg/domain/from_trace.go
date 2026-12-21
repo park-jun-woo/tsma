@@ -7,10 +7,10 @@ import (
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/tsmagate"
 
 	"github.com/park-jun-woo/reins/pkg/quest"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
-func fromTrace(row toulmin.EvalResult) (quest.Verdict, error) {
+func fromTrace(row tangine.EvalResult) (quest.Verdict, error) {
 	v := quest.Verdict{Outcome: quest.OutPass}
 	var failures, reviews []string
 	for _, entry := range row.Trace {
@@ -26,15 +26,15 @@ func fromTrace(row toulmin.EvalResult) (quest.Verdict, error) {
 		}
 		v.Facts = append(v.Facts, fact)
 		switch entry.Level {
-		case toulmin.Fail:
+		case tangine.Fail:
 			failures = append(failures, fact.Rule)
-		case toulmin.Review:
+		case tangine.Review:
 			reviews = append(reviews, fact.Rule)
 		default:
 			return v, fmt.Errorf("tsma: missing level for %s", fact.Rule)
 		}
 	}
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	ctx.Set("failures", len(failures))
 	decision, _ := tsmagate.CheckingPreferFailure(ctx, nil)
 	if decision > 0 {

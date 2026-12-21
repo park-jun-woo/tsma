@@ -22,7 +22,7 @@ npx skills add park-jun-woo/tsma
 
 ## 용골 CLI 빌드
 
-Go 1.27.5 이상과 매니페스트 상속을 지원하는 `yongl`을 준비합니다. `park-jun-woo/` 아래에 tsma와 reins를 나란히 두고 `../../toulminhq/toulmin`에 툴민 저장소를 둡니다. tsma 루트에서 실행하면 생성 디렉터리가 교체됩니다.
+Go 1.27.5 이상과 매니페스트 상속을 지원하는 `yongl`을 준비합니다. `park-jun-woo/` 아래에 tsma와 reins를 나란히 두고 `../../tangine/tangine`에 Tangine 저장소를 둡니다. tsma 루트에서 실행하면 생성 디렉터리가 교체됩니다.
 
 ```bash
 yongl check yongol
@@ -229,7 +229,7 @@ cmd/legacy/main.go
 ```bash
 ulimit -v 8000000
 d=$(mktemp -d)
-timeout 60 tango gen yongol/cli/services/tsmagate -t go -o "$d/tsmagate" &&
+timeout 60 tangdown gen yongol/cli/services/tsmagate -t go -o "$d/tsmagate" &&
 cp "$d/tsmagate/"*.go yongol/cli/custom/pkg/internal/tsmagate/ &&
 timeout 60 yongl check yongol &&
 timeout 180 go test ./yongol/cli/custom/pkg/...
