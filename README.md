@@ -4,40 +4,40 @@
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![skills.sh](https://skills.sh/b/park-jun-woo/tsma)](https://skills.sh/park-jun-woo/tsma)
 
-Regression defense for legacy code. Built on the [reins](https://github.com/park-jun-woo/reins) deterministic quest gate. Indexes every function, detects missing tests, measures branch coverage, and drives LLM agents to fill the gaps — one function at a time or in an unattended loop.
+[reins](https://github.com/park-jun-woo/reins)의 결정적 퀘스트 게이트로 기존 코드의 회귀를 막습니다. 함수를 색인해 누락된 테스트를 찾고 분기 커버리지를 측정합니다. LLM 에이전트가 함수별로 테스트를 작성하며 무인 반복 실행도 지원합니다.
 
-## What tsma does
+## 주요 기능
 
-1. **Shows where tests are missing.** Indexes every function, matches against test files by convention, and tells you exactly which functions have no tests.
-2. **Uncovered branch feedback makes LLM tests dramatically better.** Without feedback, LLM writes 60-70% coverage. With specific line numbers ("line 41, 44, 70 uncovered"), LLM reaches 100% in one shot.
-3. **Unattended loop for LLM agents.** `tsma scan .` indexes functions, then `tsma loop` drives the full generate / gate / retry cycle — no human interaction needed. For manual control, use `tsma next` and `tsma submit`.
+1. **테스트 누락 탐지** 모든 함수를 언어별 관례에 따라 테스트 파일과 연결하고 미검증 함수를 표시합니다.
+2. **빠진 분기 피드백** 피드백 없이 LLM이 작성하면 커버리지가 60~70%에 그치던 사례에서 “41, 44, 70행 미실행”처럼 위치를 주자 한 번에 100%에 도달했습니다.
+3. **무인 반복** `tsma scan .` 후 `tsma loop`로 생성, 검증, 재시도를 자동화합니다. 직접 제어할 때는 `tsma next`와 `tsma submit`을 씁니다.
 
-Validated on a real project (527 functions): 246 reached 100% (PASS), 281 accepted at best-effort (DONE), 0 remaining (TODO).
+실제 프로젝트의 함수 527개 중 246개가 100%(PASS)에 도달했고 281개는 시도한 범위에서 완료(DONE)했습니다. 남은 함수(TODO)는 없습니다.
 
-## Quick Start
+## 빠른 시작
 
 ```bash
 npx skills add park-jun-woo/tsma
 ```
 
-## Install
+## 설치
 
 ```bash
 go install github.com/park-jun-woo/tsma/cmd/tsma@latest
 ```
 
-## How it works
+## 동작 방식
 
-### Unattended (recommended)
+### 무인 실행(권장)
 
 ```bash
 tsma scan .           # index all functions, seed TODO items
 tsma loop             # LLM generates tests, gate verifies, retries on FAIL
 ```
 
-The loop picks each TODO function, generates a test via LLM (`claude:sonnet` by default), runs the test, measures branch coverage, and locks PASS at 100%. On FAIL it feeds back uncovered lines and retries (up to 3 attempts per function).
+TODO 함수를 하나씩 선택하고 LLM(기본 `claude:sonnet`)으로 테스트를 생성·실행합니다. 분기 커버리지 100%이면 PASS를 확정합니다. FAIL이면 누락된 행을 알려 주고 함수당 최대 3회 시도합니다.
 
-### Manual (agent-driven)
+### 에이전트로 직접 실행
 
 ```bash
 tsma scan .                            # index all functions (once)
@@ -48,32 +48,32 @@ tsma submit --key <FunctionName> --in <test_file>
 tsma next                              # next function
 ```
 
-Repeat `next` / write / `submit` until `tsma status` shows all complete.
+`tsma status`에 모두 완료로 표시될 때까지 `next`, 작성, `submit`을 반복합니다.
 
-## Commands
+## 명령
 
-| Command | Purpose |
+| 명령 | 용도 |
 |---|---|
-| `tsma scan [dir]` | Index functions in the project, seed TODO items (default `.`) |
-| `tsma next` | Show the next TODO function with authoring prompt |
-| `tsma submit --key <key> --in <file>` | Submit a test; gate evaluates and returns a verdict |
-| `tsma status` | Progress tally (TODO/PASS/REVIEW/DONE) |
-| `tsma export` | Emit terminal results as JSONL |
-| `tsma rules` | Show the gate's violation-rule catalog |
-| `tsma loop [--model backend:model] [--max-items N]` | Unattended generate / gate / retry loop |
+| `tsma scan [dir]` | 프로젝트 함수 색인과 TODO 등록(기본 `.`) |
+| `tsma next` | 다음 TODO 함수와 작성 프롬프트 표시 |
+| `tsma submit --key <key> --in <file>` | 테스트 제출과 게이트 판정 |
+| `tsma status` | 진행 현황 집계(TODO/PASS/REVIEW/DONE) |
+| `tsma export` | 최종 결과를 JSONL로 출력 |
+| `tsma rules` | 게이트 위반 규칙 목록 표시 |
+| `tsma loop [--model backend:model] [--max-items N]` | 생성, 검증, 재시도 자동 반복 |
 
-## Status
+## 상태
 
-| Status | Meaning |
+| 상태 | 의미 |
 |---|---|
-| **TODO** | Not yet verified — needs a test |
-| **PASS** | 100% branch coverage, locked by gate (irreversible) |
-| **REVIEW** | 100% coverage but test uses escape hatches (unsafe, reflect, etc.) — needs human review |
-| **DONE** | Max retries (3) reached without PASS — auto-accepted |
+| **TODO** | 미검증 상태로 테스트 필요 |
+| **PASS** | 분기 커버리지 100%로 게이트가 확정(되돌릴 수 없음) |
+| **REVIEW** | 커버리지 100%이지만 unsafe, reflect 등 우회 수단 사용으로 검토 필요 |
+| **DONE** | 3회 시도 후 PASS에 이르지 못해 현재 결과로 자동 완료 |
 
-## Example session
+## 실행 예시
 
-Scan the project to seed TODO items:
+프로젝트를 스캔해 TODO를 등록합니다.
 
 ```
 $ tsma scan .
@@ -81,7 +81,7 @@ Detected: go
 Indexed 527 functions
 ```
 
-View the next TODO function:
+다음 TODO 함수를 확인합니다.
 
 ```
 $ tsma next
@@ -89,14 +89,14 @@ Login  TODO
   Source: internal/api/auth/handler.go:86-119
 ```
 
-After writing a test and submitting:
+테스트를 작성하고 제출한 결과입니다.
 
 ```
 $ tsma submit --key Login --in internal/api/auth/handler_test.go
 PASS  Login  (100% branch coverage)
 ```
 
-When coverage is not 100%, the verdict carries uncovered line locations:
+커버리지가 100% 미만이면 실행하지 않은 행을 판정과 함께 반환합니다.
 
 ```
 $ tsma submit --key ListContracts --in internal/api/contract/handler_test.go
@@ -106,28 +106,28 @@ FAIL  branch-coverage-below-100
   actual: 65.0% (3 uncovered branch(es))
 ```
 
-The agent sees exactly which lines to cover, fixes the test, and submits again.
+에이전트는 해당 행을 실행하도록 테스트를 수정해 다시 제출합니다.
 
-## Principles
+## 원칙
 
-1. **Convention-based test matching.** Go: `handler.go` → `handler_test.go` in the same directory. TS: `.test.ts` / `.spec.ts`. Python: `test_` prefix. Rust: in-file `#[cfg(test)] mod tests` or `tests/*.rs`. Java: `src/main/java/…/Foo.java` → `src/test/java/…/FooTest.java`. C#: `Foo.cs` → `FooTests.cs` / `FooTest.cs` (incl. `*.Tests/` projects).
-2. **Deterministic gate, irreversible ratchet.** Only the machine locks PASS (authority asymmetry). Once PASS, it is irreversible — remaining work monotonically decreases. The gate evaluates from disk truth: matched tests are re-run and re-measured on every submit.
-3. **Generated code is excluded.** `*_gen.go`, `*.pb.go` are not indexed.
-4. **`.tsmignore` for custom exclusions.** Place a `.tsmignore` file in the project root to exclude paths from indexing. Same syntax as `.gitignore`.
-5. **Coverage is measured, not enforced.** 100% is the goal, but unreachable branches (no DI, external dependencies) are accepted as DONE after 3 retries.
-6. **Escape-hatch detection.** Tests that reach 100% coverage by cheating (unsafe, reflect, linkname, `as any`, etc.) are flagged REVIEW for human inspection rather than silently locked as PASS.
+1. **관례에 따른 연결** Go는 같은 폴더의 `handler.go` → `handler_test.go`, TS는 `.test.ts` 또는 `.spec.ts`, Python은 `test_` 접두사, Rust는 파일 내 `#[cfg(test)] mod tests` 또는 `tests/*.rs`, Java는 `src/main/java/…/Foo.java` → `src/test/java/…/FooTest.java`, C#은 `Foo.cs` → `FooTests.cs` 또는 `FooTest.cs`(`*.Tests/` 프로젝트 포함)를 사용합니다.
+2. **결정적 게이트와 래칫** 기계만 PASS를 확정하며 이후에는 되돌리지 않습니다. 제출마다 디스크에 있는 테스트를 다시 실행하고 측정합니다.
+3. **생성 코드 제외** `*_gen.go`, `*.pb.go`는 색인하지 않습니다.
+4. **사용자 지정 제외** 루트에 `.gitignore` 문법의 `.tsmignore`를 둡니다.
+5. **커버리지 측정** 목표는 100%입니다. 의존성 주입 부재와 외부 의존성으로 도달할 수 없는 분기는 3회 시도 후 DONE으로 처리합니다.
+6. **우회 탐지** unsafe, reflect, linkname, `as any` 등으로 커버리지 100%를 달성하면 REVIEW로 표시합니다.
 
-## Gate architecture
+## 게이트 구조
 
-The judgment layer is *declared*, not hand-coded. `internal/tsmagate/gate.md` — a [TANGEUL](https://github.com/park-jun-woo/reins) judgment document — declares the **topology** of the gate's 15 rules: which are rebuttals, what each invalidates, and the single exclusion edge (a failing test supersedes the coverage check). The rule predicates themselves are unchanged Go functions bound to the document by symbol, and the side-effect pipeline (`Prepare`: run tests, measure branch coverage) stays in Go — only the judgment topology is declarative.
+[TANGEUL](https://github.com/park-jun-woo/reins) 문서 `internal/tsmagate/gate.md`에 규칙 15개의 반박 관계와 대상, 단일 배제 관계(테스트 실패가 커버리지 검사에 우선)를 선언합니다. 개별 규칙은 Go 함수를 이름으로 연결하고 테스트 실행과 분기 측정(`Prepare`)도 Go에서 수행합니다.
 
-This yields two cross-checking audit surfaces — `tsma rules` (rule ID · severity · description) and `gate.md` (topology · priority) — so an auditor can read *what fails, what escalates to review, and what supersedes what* in one document without reading code. Seeding, the side-effect pipeline, and authoring prompts remain Go by design (the reins boundary); moving them was never the goal — only the 15 rules' phase, level, and priority became a document.
+`tsma rules`로 ID·심각도·설명을 확인하고 `gate.md`에서 연결과 우선순위를 대조합니다. 코드 없이도 실패와 검토 조건, 우선순위를 읽을 수 있습니다. reins의 역할에 맞춰 초기 등록과 실행, 작성 프롬프트는 Go에 유지하고 판정 단계, 등급, 우선순위를 문서로 옮겼습니다.
 
-## Why some functions can't reach 100%
+## 일부 함수가 100%에 도달하지 못하는 이유
 
-Whether a function can reach 100% branch coverage depends on how it receives its dependencies.
+의존성을 받는 방식에 따라 테스트 가능한 분기가 달라집니다.
 
-**Interface (mockable) → 100% achievable:**
+**인터페이스로 모의 객체를 주입하면 100%에 도달할 수 있습니다.**
 
 ```go
 type Handler struct {
@@ -135,7 +135,7 @@ type Handler struct {
 }
 ```
 
-In tests, you inject a mock that returns whatever you need:
+테스트에 원하는 값을 반환하는 모의 객체를 주입합니다.
 
 ```go
 svc := mocks.NewMockAuthSvc(ctrl)
@@ -143,9 +143,9 @@ svc.EXPECT().Login(...).Return(result, nil)   // success path
 svc.EXPECT().Login(...).Return(nil, err)      // error path
 ```
 
-Every branch is reachable because you control all inputs and outputs.
+모든 입출력을 제어할 수 있어 모든 분기에 도달할 수 있습니다.
 
-**Concrete type (not mockable) → stuck below 100%:**
+**구체 타입으로 고정하면 100%에 미치지 못할 수 있습니다.**
 
 ```go
 type Handler struct {
@@ -153,13 +153,13 @@ type Handler struct {
 }
 ```
 
-The real implementation runs with all its internal dependencies (DB, external APIs). You cannot make it return a specific error or a specific result. Branches that depend on those outcomes are unreachable in unit tests.
+실제 구현이 DB와 외부 API를 호출하면 특정 오류나 결과를 강제로 돌려주기 어렵습니다. 이런 결과에 의존하는 분기는 단위 테스트에서 실행하기 어렵습니다.
 
-**tsma's response:** After 3 retries with uncovered branch feedback, tsma marks the function as DONE with the achieved coverage. This is not a tool limitation — it reflects the code's testability. Introducing an interface (DI) would make the function fully testable, but that requires modifying the source code.
+**처리 방식** 누락 분기를 알려 주며 3회 시도한 후 달성한 커버리지로 DONE 처리합니다. 인터페이스와 의존성 주입으로 테스트 범위를 넓히려면 대상 코드 수정이 필요합니다.
 
 ## .tsmignore
 
-Place a `.tsmignore` file in the project root to exclude files and directories from indexing. Syntax matches `.gitignore`:
+프로젝트 루트에 `.gitignore` 문법의 `.tsmignore`를 두고 색인에서 제외할 파일과 디렉터리를 적습니다.
 
 ```
 # Directories (trailing slash)
@@ -174,42 +174,42 @@ internal/generated/
 cmd/legacy/main.go
 ```
 
-| Pattern | Matches |
+| 패턴 | 일치 대상 |
 |---|---|
-| `vendor/` | Directory named `vendor` at any depth |
-| `*.gen.go` | Any file ending in `.gen.go` |
-| `internal/db/` | The `internal/db` directory specifically |
-| `cmd/main.go` | That exact file path |
+| `vendor/` | 모든 깊이의 `vendor` 디렉터리 |
+| `*.gen.go` | `.gen.go`로 끝나는 파일 |
+| `internal/db/` | 지정한 `internal/db` 디렉터리 |
+| `cmd/main.go` | 해당 경로의 파일 |
 
-If no `.tsmignore` exists, tsma uses built-in defaults only (`vendor/`, `.git/`, `.tsma/`, `node_modules/`).
+`.tsmignore`가 없으면 기본 제외 목록(`vendor/`, `.git/`, `.tsma/`, `node_modules/`)만 적용합니다.
 
-## Language support
+## 지원 언어
 
-| Language | Detect marker | Indexer | Test runner | Coverage | Toolchain |
+| 언어 | 감지 기준 | 색인 방식 | 테스트 실행기 | 커버리지 | 도구 |
 |---|---|---|---|---|---|
 | Go | `go.mod` | `go/ast` | `go test` | `go test -coverprofile` | Go |
 | TypeScript | `package.json` | regex | `npx vitest` / `npx jest` | `c8` / `istanbul` | Node.js |
 | Python | `pyproject.toml` / `requirements.txt` / `setup.py` | regex | `pytest` | `coverage.py` | Python + pytest |
 | Rust | `Cargo.toml` | regex | `cargo test` | `cargo llvm-cov` (llvm-cov) | cargo + `cargo-llvm-cov` (`llvm-tools-preview`) |
-| Java | `pom.xml` / `build.gradle` / `build.gradle.kts` | regex | `mvn -Dtest=…` / `gradle test --tests`, module-aware (runs in the nearest submodule) | JaCoCo (`jacoco.xml`), read from the submodule's report | JDK + Maven or Gradle + JaCoCo plugin |
+| Java | `pom.xml` / `build.gradle` / `build.gradle.kts` | 정규식 | 가장 가까운 하위 모듈에서 `mvn -Dtest=…` / `gradle test --tests` | 하위 모듈의 JaCoCo(`jacoco.xml`) 보고서 | JDK, Maven 또는 Gradle, JaCoCo 플러그인 |
 | C# | `*.csproj` / `*.sln` / `Directory.Build.props` | regex | `dotnet test --filter` | Cobertura via coverlet | .NET SDK + coverlet (`coverlet.collector`) |
 
-## For LLM agents
+## LLM 에이전트 사용법
 
-**Unattended:** `tsma scan .` then `tsma loop` — the loop handles generation, verification, retry, and progress automatically.
+**무인 실행** `tsma scan .` 후 `tsma loop`로 생성, 검증, 재시도, 진행 관리를 자동화합니다.
 
-**Manual:** `tsma scan .` then repeat `tsma next` / write test / `tsma submit --key <key> --in <file>` until `tsma status` shows all complete.
+**직접 실행** `tsma scan .` 후 `tsma status`가 완료될 때까지 `tsma next`, 테스트 작성, `tsma submit --key <key> --in <file>`을 반복합니다.
 
-## Reports (pre-reins runs)
+## reins 도입 전 보고서
 
-- [REPORT.md](REPORT.md) — tsma self-test (115 functions, PASS 87, DONE 28, coverage 95%)
-- [REPORT.juicer.md](REPORT.juicer.md) — juicer project test (140 functions, PASS 114, DONE 26, coverage 96%)
-- [REPORT.gozhip.md](REPORT.gozhip.md) — gozhip project (527 functions)
+- [REPORT.md](REPORT.md) tsma 자체 테스트(함수 115개, PASS 87, DONE 28, 커버리지 95%)
+- [REPORT.juicer.md](REPORT.juicer.md) juicer 테스트(함수 140개, PASS 114, DONE 26, 커버리지 96%)
+- [REPORT.gozhip.md](REPORT.gozhip.md) gozhip 프로젝트(함수 527개)
 
-## Caveat
+## 주의 사항
 
-100% branch coverage does not mean 100% correctness. tsma verifies that every branch is *exercised*, not that every assertion is *meaningful*. A test can hit all branches while checking nothing useful. Treat tsma results as a coverage floor, not a quality ceiling.
+분기 커버리지 100%여도 정확성을 보장하지 않습니다. tsma는 모든 분기가 실행되는지 검증합니다. 검증문이 실제로 의미 있는 내용을 검사하는지는 별도로 확인해야 합니다.
 
-## Related work
+## 관련 프로젝트
 
-[Diffblue Cover](https://www.diffblue.com/) uses reinforcement learning + symbolic execution to generate Java unit tests in a similar generate → verify → feedback loop. tsma takes the same core insight — deterministic verification driving iterative generation — but uses LLMs as the generator, works across Go/TypeScript/Python/Rust/Java/C#, and is open source.
+[Diffblue Cover](https://www.diffblue.com/)는 강화 학습과 기호 실행으로 Java 단위 테스트를 생성하고 검증과 피드백을 반복합니다. tsma도 결정적 검증으로 반복 생성을 이끌며, LLM을 생성기로 사용합니다. Go, TypeScript, Python, Rust, Java, C#을 지원하는 오픈소스입니다.
