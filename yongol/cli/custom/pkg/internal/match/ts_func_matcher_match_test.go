@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/model"
+	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/testpath"
 )
 
 // locateTS finds the tree-sitter CLI + TS grammar for integration tests, setting
@@ -61,7 +62,7 @@ func TestTypeScriptFuncMatcherContent(t *testing.T) {
 	if !locateTS(t) {
 		t.Skip("tree-sitter CLI + typescript grammar not available")
 	}
-	root := "../../../../../../testdata/typescript"
+	root := testpath.Fixture(t, "typescript")
 	m := &TypeScriptFuncMatcher{}
 
 	for _, name := range []string{"add", "classify"} {

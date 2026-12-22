@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/model"
+	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/testpath"
 )
 
 // locateRsTreeSitter finds a usable tree-sitter CLI + tree-sitter-rust grammar
@@ -55,7 +56,7 @@ func TestRsTreeSitterIndexerIntegration(t *testing.T) {
 		t.Fatal("indexer reports unavailable after locate")
 	}
 
-	funcs, err := idx.Index("../../../../../../testdata/rust")
+	funcs, err := idx.Index(testpath.Fixture(t, "rust"))
 	if err != nil {
 		t.Fatalf("Index: %v", err)
 	}

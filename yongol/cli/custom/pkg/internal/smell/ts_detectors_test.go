@@ -5,6 +5,7 @@ import (
 	"os/exec"
 	"testing"
 
+	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/testpath"
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/treesitter"
 )
 
@@ -45,7 +46,7 @@ func TestScanTSParseError(t *testing.T) {
 		}
 	}
 	// a non-existent file: the CLI is present so command!="" but ParseFile fails.
-	if got, err := ScanTS("../../../../../../testdata/typescript/no-such-file.test.ts"); err == nil || got != nil {
+	if got, err := ScanTS(testpath.Fixture(t, "typescript/no-such-file.test.ts")); err == nil || got != nil {
 		t.Errorf("ScanTS(missing file) = (%v,%v), want (nil,err)", got, err)
 	}
 }

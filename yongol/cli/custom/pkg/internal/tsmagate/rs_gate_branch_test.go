@@ -9,6 +9,7 @@ import (
 
 	"github.com/park-jun-woo/reins/pkg/quest"
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/model"
+	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/testpath"
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/treesitter"
 )
 
@@ -79,7 +80,7 @@ func TestRestoreRsSource(t *testing.T) {
 // plus the no-tree-sitter empty result.
 func TestScanRsSmells(t *testing.T) {
 	// error path: a missing file is skipped (continue), no panic, no findings.
-	if got := scanRsSmells("../../../../../..", []string{"testdata/rust/src/does-not-exist.rs"}); got != nil {
+	if got := scanRsSmells(testpath.Fixture(t, "rust"), []string{"src/does-not-exist.rs"}); got != nil {
 		t.Errorf("missing file: scanRsSmells = %+v, want nil", got)
 	}
 
@@ -87,7 +88,7 @@ func TestScanRsSmells(t *testing.T) {
 		t.Skip("tree-sitter CLI + rust grammar not available")
 	}
 	// success path: cheese.rs has unsafe/transmute/ptr in its #[cfg(test)] module.
-	got := scanRsSmells("../../../../../..", []string{"testdata/rust/src/cheese.rs", "testdata/rust/src/does-not-exist.rs"})
+	got := scanRsSmells(testpath.Fixture(t, "rust"), []string{"src/cheese.rs", "src/does-not-exist.rs"})
 	if len(got) == 0 {
 		t.Error("expected findings from cheese.rs test scope")
 	}

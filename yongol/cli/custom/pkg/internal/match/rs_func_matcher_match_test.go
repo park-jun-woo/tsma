@@ -5,6 +5,7 @@ import (
 	"testing"
 
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/model"
+	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/testpath"
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/treesitter"
 )
 
@@ -22,7 +23,7 @@ func rsSkipNoTreeSitter(t *testing.T) {
 // integration path cannot cover (external crate sees pub only).
 func TestRsFuncMatcherInFile(t *testing.T) {
 	rsSkipNoTreeSitter(t)
-	root := "../../../../../../testdata/rust"
+	root := testpath.Fixture(t, "rust")
 	fn := &model.Function{Name: "private_helper", File: "src/calc.rs"}
 	tm, ok := (&RsFuncMatcher{}).MatchFunc(root, fn)
 	if !ok {
@@ -38,7 +39,7 @@ func TestRsFuncMatcherInFile(t *testing.T) {
 // source file; `double` (nested::double) is referenced from integration.rs.
 func TestRsFuncMatcherIntegration(t *testing.T) {
 	rsSkipNoTreeSitter(t)
-	root := "../../../../../../testdata/rust"
+	root := testpath.Fixture(t, "rust")
 	fn := &model.Function{Name: "double", File: "src/calc.rs"}
 	tm, ok := (&RsFuncMatcher{}).MatchFunc(root, fn)
 	if !ok {
@@ -59,7 +60,7 @@ func TestRsFuncMatcherIntegration(t *testing.T) {
 // to RsMatcher (in-file source file), proving the fallback is preserved.
 func TestRsFuncMatcherFilenameFallback(t *testing.T) {
 	t.Setenv("TSMA_TREE_SITTER", "tsma-bogus-binary-xyz")
-	root := "../../../../../../testdata/rust"
+	root := testpath.Fixture(t, "rust")
 	fn := &model.Function{Name: "add", File: "src/calc.rs"}
 	tm, ok := (&RsFuncMatcher{}).MatchFunc(root, fn)
 	if !ok {

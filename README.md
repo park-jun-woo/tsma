@@ -1,6 +1,6 @@
 # tsma
 
-[![Version](https://img.shields.io/badge/version-v0.7.0-blue.svg)](https://github.com/park-jun-woo/tsma/releases)
+[![Version](https://img.shields.io/badge/version-v0.8.0-blue.svg)](https://github.com/park-jun-woo/tsma/releases)
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![skills.sh](https://skills.sh/b/park-jun-woo/tsma)](https://skills.sh/park-jun-woo/tsma)
 
@@ -22,17 +22,29 @@ npx skills add park-jun-woo/tsma
 
 ## 용골 CLI 빌드
 
-Go 1.27.5 이상과 매니페스트 상속을 지원하는 `yongl`을 준비합니다. `park-jun-woo/` 아래에 tsma와 reins를 나란히 두고 `../../tangine/tangine`에 Tangine 저장소를 둡니다. tsma 루트에서 실행하면 생성 디렉터리가 교체됩니다.
+Go 1.27.5 이상과 상속한 OpenCLI의 `metadata.version` 재정의를 지원하는 `yongl`을 준비합니다. `park-jun-woo/` 아래에 tsma와 reins를 나란히 두고 `../../tangine/tangine`에 Tangine 저장소를 둡니다. tsma 루트에서 실행하면 생성 디렉터리가 교체됩니다.
 
 ```bash
 yongl check yongol
 yongl gen yongol artifacts
 (cd artifacts/backend && go build -o ../tsma ./cmd/tsma)
 export PATH="$PWD/artifacts:$PATH"
+tsma --version  # tsma version 0.8.0
 tsma --help
 ```
 
 [매니페스트](yongol/manifest.yaml)는 reins의 명령과 업무를 상속합니다. [Gate.md](yongol/cli/services/quest/Gate.md)에서 `submit`과 `loop`가 공유하는 `제출 통과` 사안을 구현합니다. [Go 코드](yongol/cli/custom/pkg/domain/)는 측정과 검출을 실행하고 판정 기록을 재시도 피드백으로 변환합니다.
+
+### 시험 실행
+
+저장소 루트에서 생성한 뒤 원본과 생성본을 각각 검사합니다. 통합 시험은 로컬 모의 서버를 사용하며 PATH에서 `yongl`을 찾습니다.
+
+```bash
+GOWORK=off go test ./yongol/cli/custom/pkg/...
+(cd artifacts/backend && GOWORK=off go test ./...)
+```
+
+시험은 상위 디렉터리에서 `yongol/manifest.yaml`을 찾아 프로젝트 루트를 결정합니다. 저장소에 포함되지 않는 로컬 `testdata/` 폴더가 없으면 그 자료를 사용하는 시험만 건너뜁니다. 매니페스트와 제출 사안 검사는 그대로 실행합니다.
 
 ## 동작 방식
 

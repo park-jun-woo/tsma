@@ -1,6 +1,10 @@
 package index
 
-import "testing"
+import (
+	"testing"
+
+	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/testpath"
+)
 
 // TestNewJavaTreeSitterIndexerFileFallback exercises the injected fileFallback
 // closure (the line-based per-file re-index) directly, proving the legacy
@@ -9,7 +13,7 @@ func TestNewJavaTreeSitterIndexerFileFallback(t *testing.T) {
 	idx := newJavaTreeSitterIndexer()
 	funcs := idx.fileFallback(
 		"src/main/java/com/example/calc/Calculator.java",
-		"../../../../../../testdata/java/src/main/java/com/example/calc/Calculator.java")
+		testpath.Fixture(t, "java/src/main/java/com/example/calc/Calculator.java"))
 	if len(funcs) == 0 {
 		t.Fatal("fileFallback returned no functions for Calculator.java")
 	}
@@ -34,7 +38,7 @@ func TestJavaTreeSitterIndexerUnavailableFallback(t *testing.T) {
 	if idx.available() {
 		t.Fatal("indexer should be unavailable with a bogus command")
 	}
-	funcs, err := idx.Index("../../../../../../testdata/java")
+	funcs, err := idx.Index(testpath.Fixture(t, "java"))
 	if err != nil {
 		t.Fatalf("Index (fallback): %v", err)
 	}

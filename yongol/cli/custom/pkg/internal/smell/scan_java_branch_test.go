@@ -1,12 +1,16 @@
 package smell
 
-import "testing"
+import (
+	"testing"
+
+	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/testpath"
+)
 
 // TestScanJavaNoTreeSitter covers the tree-sitter-unavailable branch: ScanJava
 // returns (nil, err) so the caller ignores the file.
 func TestScanJavaNoTreeSitter(t *testing.T) {
 	t.Setenv("TSMA_TREE_SITTER", "/nonexistent/abs/tree-sitter")
-	findings, err := ScanJava("../../../../../../testdata/java/smell/ReflectionTest.java")
+	findings, err := ScanJava(testpath.Fixture(t, "java/smell/ReflectionTest.java"))
 	if err == nil {
 		t.Error("expected error when tree-sitter unavailable")
 	}
@@ -21,7 +25,7 @@ func TestScanJavaParseError(t *testing.T) {
 	if !locateJavaSmell(t) {
 		t.Skip("tree-sitter CLI + java grammar not available")
 	}
-	findings, err := ScanJava("../../../../../../testdata/java/smell/does_not_exist.java")
+	findings, err := ScanJava(testpath.Fixture(t, "java/smell/does_not_exist.java"))
 	if err == nil {
 		t.Error("expected parse error for a missing file")
 	}

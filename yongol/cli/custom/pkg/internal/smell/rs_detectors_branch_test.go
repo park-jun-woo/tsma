@@ -3,6 +3,7 @@ package smell
 import (
 	"testing"
 
+	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/testpath"
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/treesitter"
 )
 
@@ -321,7 +322,7 @@ func TestDetectRsPtr(t *testing.T) {
 func TestScanRsErrors(t *testing.T) {
 	// tree-sitter unavailable: a bogus absolute override makes ResolveCommand "".
 	t.Setenv("TSMA_TREE_SITTER", "/nonexistent/tsma-bogus-tree-sitter")
-	if _, err := ScanRs("../../../../../../testdata/rust/src/cheese.rs"); err == nil {
+	if _, err := ScanRs(testpath.Fixture(t, "rust/src/cheese.rs")); err == nil {
 		t.Error("no tree-sitter: ScanRs err = nil, want error")
 	}
 }
@@ -332,7 +333,7 @@ func TestScanRsParseError(t *testing.T) {
 	if treesitter.ResolveCommand() == "" || treesitter.ResolveGrammar("rust") == "" {
 		t.Skip("tree-sitter CLI + rust grammar not available")
 	}
-	if _, err := ScanRs("../../../../../../testdata/rust/src/does-not-exist.rs"); err == nil {
+	if _, err := ScanRs(testpath.Fixture(t, "rust/src/does-not-exist.rs")); err == nil {
 		t.Error("missing file: ScanRs err = nil, want parse error")
 	}
 }

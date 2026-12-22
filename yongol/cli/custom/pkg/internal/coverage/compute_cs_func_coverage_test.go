@@ -1,6 +1,10 @@
 package coverage
 
-import "testing"
+import (
+	"testing"
+
+	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/testpath"
+)
 
 func TestComputeCsFuncCoverageNilCov(t *testing.T) {
 	r := csFuncRange{file: "Foo.cs", startLine: 1, endLine: 5}
@@ -20,7 +24,7 @@ func TestComputeCsFuncCoverageFileNotFound(t *testing.T) {
 }
 
 func TestComputeCsFuncCoveragePartial(t *testing.T) {
-	cov, err := parseCobertura(coberturaFixture)
+	cov, err := parseCobertura(testpath.Fixture(t, "csharp/coverage/cobertura.xml"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -39,7 +43,7 @@ func TestComputeCsFuncCoveragePartial(t *testing.T) {
 }
 
 func TestComputeCsFuncCoverageNoBlocks(t *testing.T) {
-	cov, err := parseCobertura(coberturaFixture)
+	cov, err := parseCobertura(testpath.Fixture(t, "csharp/coverage/cobertura.xml"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -54,7 +58,7 @@ func TestComputeCsFuncCoverageNoBlocks(t *testing.T) {
 }
 
 func TestComputeCsFuncCoverageFull(t *testing.T) {
-	cov, err := parseCobertura(coberturaFixture)
+	cov, err := parseCobertura(testpath.Fixture(t, "csharp/coverage/cobertura.xml"))
 	if err != nil {
 		t.Fatal(err)
 	}

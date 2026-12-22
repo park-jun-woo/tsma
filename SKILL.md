@@ -4,7 +4,7 @@ description: Test coverage ratchet for Go, TypeScript, Python, Rust, Java, and C
 license: MIT
 metadata:
   author: park-jun-woo
-  version: "0.7.0"
+  version: "0.8.0"
 ---
 
 # tsma — Test Coverage Ratchet for LLM Agents
@@ -25,7 +25,7 @@ yongl gen yongol artifacts
 (cd artifacts/backend && GOWORK=off go install ./cmd/tsma)
 ```
 
-**Prerequisites:** Go 1.27.4+, yongl and a sibling reins checkout. Optional: `tree-sitter` CLI for enhanced indexing (set `TSMA_TREE_SITTER` to override the binary path; without it tsma falls back to line-based indexing).
+**Prerequisites:** Go 1.27.5+, yongl with inherited CLI version overrides, a sibling reins checkout and Tangine at `../../tangine/tangine`. Optional: `tree-sitter` CLI for enhanced indexing (set `TSMA_TREE_SITTER` to override the binary path; without it tsma falls back to line-based indexing).
 
 ## Quick Start
 

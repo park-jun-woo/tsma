@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/model"
+	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/testpath"
 )
 
 // locateCsTreeSitter finds a usable tree-sitter CLI + tree-sitter-c-sharp grammar
@@ -57,7 +58,7 @@ func TestCSharpTreeSitterIndexerIntegration(t *testing.T) {
 		t.Fatal("indexer reports unavailable after locate")
 	}
 
-	funcs, err := idx.Index("../../../../../../testdata/csharp")
+	funcs, err := idx.Index(testpath.Fixture(t, "csharp"))
 	if err != nil {
 		t.Fatalf("Index: %v", err)
 	}

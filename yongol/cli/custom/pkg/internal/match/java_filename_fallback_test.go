@@ -5,13 +5,14 @@ import (
 	"testing"
 
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/model"
+	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/testpath"
 )
 
 // TestJavaFilenameFallback covers both the found (conventional FooTest.java
 // exists in the src/test mirror) and not-found branches against the testdata
 // Maven layout — no tree-sitter CLI needed (pure os.Stat filename matching).
 func TestJavaFilenameFallback(t *testing.T) {
-	root := "../../../../../../testdata/java"
+	root := testpath.Fixture(t, "java")
 
 	// Found: Calculator.java -> src/test mirror has CalculatorTest.java.
 	fn := &model.Function{Name: "add", File: "src/main/java/com/example/calc/Calculator.java"}

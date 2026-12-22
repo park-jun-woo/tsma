@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/model"
+	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/testpath"
 )
 
 // fakeDotnet installs a fake `dotnet` executable on PATH whose script body is
@@ -66,7 +67,7 @@ func TestCsCheckerCheckReportMissing(t *testing.T) {
 }
 
 func TestCsCheckerCheckSuccess(t *testing.T) {
-	fixtureAbs, err := filepath.Abs(coberturaFixture)
+	fixtureAbs, err := filepath.Abs(testpath.Fixture(t, "csharp/coverage/cobertura.xml"))
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -6,6 +6,8 @@ import (
 	"path/filepath"
 	"sort"
 	"testing"
+
+	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/testpath"
 )
 
 // locateCsSmell finds a usable tree-sitter CLI + tree-sitter-c-sharp grammar and
@@ -56,7 +58,7 @@ func TestScanCsPositive(t *testing.T) {
 	if !locateCsSmell(t) {
 		t.Skip("tree-sitter CLI + c-sharp grammar not available")
 	}
-	findings, err := ScanCs("../../../../../../testdata/csharp/Calc.Tests/ReflectionTests.cs")
+	findings, err := ScanCs(testpath.Fixture(t, "csharp/Calc.Tests/ReflectionTests.cs"))
 	if err != nil {
 		t.Fatalf("ScanCs: %v", err)
 	}
@@ -89,7 +91,7 @@ func TestScanCsNegative(t *testing.T) {
 	if !locateCsSmell(t) {
 		t.Skip("tree-sitter CLI + c-sharp grammar not available")
 	}
-	findings, err := ScanCs("../../../../../../testdata/csharp/Calc.Tests/CalculatorTests.cs")
+	findings, err := ScanCs(testpath.Fixture(t, "csharp/Calc.Tests/CalculatorTests.cs"))
 	if err != nil {
 		t.Fatalf("ScanCs: %v", err)
 	}

@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/model"
+	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/testpath"
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/treesitter"
 )
 
@@ -23,7 +24,7 @@ func TestTreeSitterIndexerIntegration(t *testing.T) {
 		t.Fatal("indexer reports unavailable after locate")
 	}
 
-	funcs, err := idx.Index("../../../../../../testdata/typescript")
+	funcs, err := idx.Index(testpath.Fixture(t, "typescript"))
 	if err != nil {
 		t.Fatalf("Index: %v", err)
 	}

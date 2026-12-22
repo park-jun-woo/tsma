@@ -15,6 +15,7 @@ import (
 
 	"github.com/park-jun-woo/reins/pkg/quest"
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/model"
+	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/testpath"
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/treesitter"
 )
 
@@ -95,7 +96,7 @@ func TestScanTSSmells(t *testing.T) {
 		t.Skip("tree-sitter unavailable")
 	}
 	// cheats.test.ts holds the escape hatches; the missing file is ignored.
-	got := scanTSSmells("../../../../../../testdata/typescript", []string{
+	got := scanTSSmells(testpath.Fixture(t, "typescript"), []string{
 		"smell/cheats.test.ts",
 		"smell/does-not-exist.test.ts",
 	})

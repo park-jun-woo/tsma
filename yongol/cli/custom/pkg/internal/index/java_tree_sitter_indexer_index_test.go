@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/model"
+	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/testpath"
 )
 
 // locateJavaTreeSitter finds a usable tree-sitter CLI + tree-sitter-java grammar
@@ -56,7 +57,7 @@ func TestJavaTreeSitterIndexerIntegration(t *testing.T) {
 		t.Fatal("indexer reports unavailable after locate")
 	}
 
-	funcs, err := idx.Index("../../../../../../testdata/java")
+	funcs, err := idx.Index(testpath.Fixture(t, "java"))
 	if err != nil {
 		t.Fatalf("Index: %v", err)
 	}
@@ -74,7 +75,7 @@ func TestJavaTreeSitterIndexerIntegration(t *testing.T) {
 		exported   bool
 	}
 	wants := map[string]want{
-		"com.example.calc.Calculator.Calculator":       {7, 9, true},
+		"com.example.calc.Calculator.Calculator":        {7, 9, true},
 		"com.example.calc.Calculator.add":               {11, 13, true},
 		"com.example.calc.Calculator.classify":          {15, 24, true},
 		"com.example.calc.Calculator.Helper.helperOnly": {27, 29, false},

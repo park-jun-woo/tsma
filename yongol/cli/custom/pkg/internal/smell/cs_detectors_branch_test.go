@@ -3,6 +3,7 @@ package smell
 import (
 	"testing"
 
+	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/testpath"
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/treesitter"
 )
 
@@ -124,7 +125,7 @@ func TestDetectCsReflectInfoBranches(t *testing.T) {
 // returns (nil, err) so the caller ignores the file.
 func TestScanCsNoTreeSitter(t *testing.T) {
 	t.Setenv("TSMA_TREE_SITTER", "/nonexistent/abs/tree-sitter")
-	findings, err := ScanCs("../../../../../../testdata/csharp/Calc.Tests/ReflectionTests.cs")
+	findings, err := ScanCs(testpath.Fixture(t, "csharp/Calc.Tests/ReflectionTests.cs"))
 	if err == nil {
 		t.Error("expected error when tree-sitter unavailable")
 	}
@@ -139,7 +140,7 @@ func TestScanCsParseError(t *testing.T) {
 	if !locateCsSmell(t) {
 		t.Skip("tree-sitter CLI + c-sharp grammar not available")
 	}
-	findings, err := ScanCs("../../../../../../testdata/csharp/Calc.Tests/does_not_exist.cs")
+	findings, err := ScanCs(testpath.Fixture(t, "csharp/Calc.Tests/does_not_exist.cs"))
 	if err == nil {
 		t.Error("expected parse error for a missing file")
 	}

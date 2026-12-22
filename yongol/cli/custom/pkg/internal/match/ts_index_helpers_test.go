@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/model"
+	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/testpath"
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/treesitter"
 )
 
@@ -139,7 +140,7 @@ func TestIngestTSTestFileParseError(t *testing.T) {
 func TestBuildTSPkgTestIndexUnavailable(t *testing.T) {
 	// a bogus tree-sitter command -> ResolveCommand returns "" -> nil index.
 	t.Setenv("TSMA_TREE_SITTER", "tsma-bogus-binary-xyz")
-	if idx := BuildTSPkgTestIndex("../../../../../../testdata/typescript", "src"); idx != nil {
+	if idx := BuildTSPkgTestIndex(testpath.Fixture(t, "typescript"), "src"); idx != nil {
 		t.Errorf("BuildTSPkgTestIndex(unavailable) = %+v, want nil", idx)
 	}
 }
@@ -149,7 +150,7 @@ func TestBuildTSPkgTestIndexContent(t *testing.T) {
 		t.Skip("tree-sitter CLI + typescript grammar not available")
 	}
 	// the src package's math.test.ts references add/classify.
-	idx := BuildTSPkgTestIndex("../../../../../../testdata/typescript", "src")
+	idx := BuildTSPkgTestIndex(testpath.Fixture(t, "typescript"), "src")
 	if idx == nil {
 		t.Fatal("BuildTSPkgTestIndex returned nil for a package with tests")
 	}

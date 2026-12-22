@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/model"
+	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/testpath"
 )
 
 // fakeMaven installs a fake `mvn` executable on PATH whose script body is the
@@ -89,7 +90,7 @@ func TestJavaCheckerCheckParseFails(t *testing.T) {
 }
 
 func TestJavaCheckerCheckSuccess(t *testing.T) {
-	fixtureAbs, err := filepath.Abs(jacocoFixture)
+	fixtureAbs, err := filepath.Abs(testpath.Fixture(t, "java/coverage/jacoco.xml"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -121,7 +122,7 @@ exit 0
 // relative to its cwd; success therefore proves both the run dir and the report
 // path were resolved to the same submodule root.
 func TestJavaCheckerCheckSubmodule(t *testing.T) {
-	fixtureAbs, err := filepath.Abs(jacocoFixture)
+	fixtureAbs, err := filepath.Abs(testpath.Fixture(t, "java/coverage/jacoco.xml"))
 	if err != nil {
 		t.Fatal(err)
 	}

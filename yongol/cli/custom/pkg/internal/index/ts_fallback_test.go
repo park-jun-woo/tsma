@@ -2,13 +2,15 @@ package index
 
 import (
 	"testing"
+
+	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/testpath"
 )
 
 // TestNewTSTreeSitterIndexerFileFallback exercises the injected fileFallback
 // closure (the line-based per-file re-index) directly.
 func TestNewTSTreeSitterIndexerFileFallback(t *testing.T) {
 	idx := newTSTreeSitterIndexer()
-	funcs := idx.fileFallback("src/math.ts", "../../../../../../testdata/typescript/src/math.ts")
+	funcs := idx.fileFallback("src/math.ts", testpath.Fixture(t, "typescript/src/math.ts"))
 	if len(funcs) == 0 {
 		t.Fatal("fileFallback returned no functions for math.ts")
 	}
@@ -32,7 +34,7 @@ func TestTreeSitterIndexerUnavailableFallback(t *testing.T) {
 	if idx.available() {
 		t.Fatal("indexer should be unavailable with a bogus command")
 	}
-	funcs, err := idx.Index("../../../../../../testdata/typescript")
+	funcs, err := idx.Index(testpath.Fixture(t, "typescript"))
 	if err != nil {
 		t.Fatalf("Index (fallback): %v", err)
 	}

@@ -10,12 +10,12 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
-	"runtime"
 	"strings"
 	"testing"
 
 	"github.com/park-jun-woo/reins/pkg/llm"
 	"github.com/park-jun-woo/reins/pkg/quest"
+	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/testpath"
 )
 
 // Build once per fixture so scan and loop share only persisted session state.
@@ -24,8 +24,7 @@ func runTsma(t *testing.T, backend llm.Backend, session, out string, args ...str
 	dir := filepath.Dir(session)
 	bin := filepath.Join(dir, "tsma")
 	if args[0] == "scan" {
-		_, src, _, _ := runtime.Caller(0)
-		root := filepath.Join(filepath.Dir(src), "../../../../../..")
+		root := testpath.Root(t)
 		artifacts := filepath.Join(dir, "artifacts")
 		gen := exec.CommandContext(t.Context(), "yongl", "gen", "yongol", artifacts)
 		gen.Dir = root

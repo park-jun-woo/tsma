@@ -1,13 +1,17 @@
 package index
 
-import "testing"
+import (
+	"testing"
+
+	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/testpath"
+)
 
 // TestNewRsTreeSitterIndexerFileFallback exercises the injected fileFallback
 // closure (the line-based per-file re-index) directly, proving the legacy
 // indexRsFile path is preserved under the precise indexer (zero regression).
 func TestNewRsTreeSitterIndexerFileFallback(t *testing.T) {
 	idx := newRsTreeSitterIndexer()
-	funcs := idx.fileFallback("src/calc.rs", "../../../../../../testdata/rust/src/calc.rs")
+	funcs := idx.fileFallback("src/calc.rs", testpath.Fixture(t, "rust/src/calc.rs"))
 	if len(funcs) == 0 {
 		t.Fatal("fileFallback returned no functions for calc.rs")
 	}
@@ -28,7 +32,7 @@ func TestRsTreeSitterIndexerUnavailableFallback(t *testing.T) {
 	if idx.available() {
 		t.Fatal("indexer should be unavailable with a bogus command")
 	}
-	funcs, err := idx.Index("../../../../../../testdata/rust")
+	funcs, err := idx.Index(testpath.Fixture(t, "rust"))
 	if err != nil {
 		t.Fatalf("Index (fallback): %v", err)
 	}

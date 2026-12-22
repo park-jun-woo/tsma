@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/model"
+	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/testpath"
 )
 
 // locateCsTS finds a usable tree-sitter CLI + tree-sitter-c-sharp grammar for the
@@ -59,7 +60,7 @@ func TestCsFuncMatcherContent(t *testing.T) {
 	if !locateCsTS(t) {
 		t.Skip("tree-sitter CLI + c-sharp grammar not available")
 	}
-	root := "../../../../../../testdata/csharp"
+	root := testpath.Fixture(t, "csharp")
 	m := &CsFuncMatcher{}
 
 	cases := []struct {
@@ -92,7 +93,7 @@ func TestCsFuncMatcherConstructorByNew(t *testing.T) {
 	}
 	m := &CsFuncMatcher{}
 	fn := model.Function{Name: "Calculator", File: "Calc/Calculator.cs"}
-	tm, ok := m.MatchFunc("../../../../../../testdata/csharp", &fn)
+	tm, ok := m.MatchFunc(testpath.Fixture(t, "csharp"), &fn)
 	if !ok || len(tm.Files) == 0 {
 		t.Fatalf("constructor not attributed: ok=%v tm=%+v", ok, tm)
 	}

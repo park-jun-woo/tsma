@@ -1,6 +1,10 @@
 package coverage
 
-import "testing"
+import (
+	"testing"
+
+	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/testpath"
+)
 
 func TestComputeJavaFuncCoverageNilCov(t *testing.T) {
 	r := javaFuncRange{file: "Foo.java", startLine: 1, endLine: 5}
@@ -20,7 +24,7 @@ func TestComputeJavaFuncCoverageFileNotFound(t *testing.T) {
 }
 
 func TestComputeJavaFuncCoveragePartial(t *testing.T) {
-	cov, err := parseJacoco(jacocoFixture)
+	cov, err := parseJacoco(testpath.Fixture(t, "java/coverage/jacoco.xml"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -42,7 +46,7 @@ func TestComputeJavaFuncCoveragePartial(t *testing.T) {
 // (line 33-34): the coverage file is found, but the function range covers no
 // recorded executable or branch lines, so coverage defaults to 100.
 func TestComputeJavaFuncCoverageNoBlocks(t *testing.T) {
-	cov, err := parseJacoco(jacocoFixture)
+	cov, err := parseJacoco(testpath.Fixture(t, "java/coverage/jacoco.xml"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -64,7 +68,7 @@ func TestComputeJavaFuncCoverageNoBlocks(t *testing.T) {
 }
 
 func TestComputeJavaFuncCoverageFull(t *testing.T) {
-	cov, err := parseJacoco(jacocoFixture)
+	cov, err := parseJacoco(testpath.Fixture(t, "java/coverage/jacoco.xml"))
 	if err != nil {
 		t.Fatal(err)
 	}

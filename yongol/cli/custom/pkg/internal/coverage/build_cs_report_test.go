@@ -1,9 +1,13 @@
 package coverage
 
-import "testing"
+import (
+	"testing"
+
+	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/testpath"
+)
 
 func TestBuildCsReportFullyCovered(t *testing.T) {
-	cov, err := parseCobertura(coberturaFixture)
+	cov, err := parseCobertura(testpath.Fixture(t, "csharp/coverage/cobertura.xml"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -22,7 +26,7 @@ func TestBuildCsReportFullyCovered(t *testing.T) {
 }
 
 func TestBuildCsReportPartial(t *testing.T) {
-	cov, err := parseCobertura(coberturaFixture)
+	cov, err := parseCobertura(testpath.Fixture(t, "csharp/coverage/cobertura.xml"))
 	if err != nil {
 		t.Fatal(err)
 	}

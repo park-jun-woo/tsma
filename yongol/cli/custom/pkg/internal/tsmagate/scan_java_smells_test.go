@@ -5,6 +5,8 @@ import (
 	"os/exec"
 	"path/filepath"
 	"testing"
+
+	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/testpath"
 )
 
 // locateJavaTSGate finds a usable tree-sitter CLI + tree-sitter-java grammar and
@@ -52,7 +54,7 @@ func locateJavaTSGate(t *testing.T) bool {
 // unavailable every ScanJava errors and is skipped, yielding no findings.
 func TestScanJavaSmellsContinue(t *testing.T) {
 	t.Setenv("TSMA_TREE_SITTER", "/nonexistent/abs/tree-sitter")
-	got := scanJavaSmells("../../../../../../testdata/java", []string{"smell/ReflectionTest.java"})
+	got := scanJavaSmells(testpath.Fixture(t, "java"), []string{"smell/ReflectionTest.java"})
 	if len(got) != 0 {
 		t.Errorf("expected no findings when tree-sitter unavailable, got %+v", got)
 	}
@@ -65,7 +67,7 @@ func TestScanJavaSmellsAppend(t *testing.T) {
 	if !locateJavaTSGate(t) {
 		t.Skip("tree-sitter CLI + java grammar not available")
 	}
-	got := scanJavaSmells("../../../../../../testdata/java", []string{
+	got := scanJavaSmells(testpath.Fixture(t, "java"), []string{
 		"smell/ReflectionTest.java",
 		"smell/does_not_exist.java", // errors -> continue
 	})

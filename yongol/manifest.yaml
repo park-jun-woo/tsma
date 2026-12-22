@@ -3,6 +3,7 @@ apiVersion: yongol/v1
 kind: Project
 metadata:
   name: tsma
+  version: "0.8.0"
 roles: []
 backend:
   module: github.com/park-jun-woo/tsma/yongol/cli/custom

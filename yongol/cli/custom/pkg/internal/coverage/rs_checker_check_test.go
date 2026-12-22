@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/model"
+	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/testpath"
 )
 
 // fakeCargo installs a fake `cargo` executable on PATH whose script body is the
@@ -82,7 +83,7 @@ exit 0
 
 func TestRsCheckerCheck_success(t *testing.T) {
 	// Locate the real fixture before changing PATH/dirs.
-	fixtureAbs, err := filepath.Abs(llvmCovFixture)
+	fixtureAbs, err := filepath.Abs(testpath.Fixture(t, "rust/coverage/llvm-cov.json"))
 	if err != nil {
 		t.Fatal(err)
 	}

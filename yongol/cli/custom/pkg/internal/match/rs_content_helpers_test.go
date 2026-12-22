@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/model"
+	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/testpath"
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/treesitter"
 )
 
@@ -277,7 +278,7 @@ func TestMatchFuncNilAndContentMiss(t *testing.T) {
 	// calc.rs has an in-file #[cfg(test)] module, so the index is non-nil, but a
 	// name it never calls falls through to the filename fallback (the source file).
 	fn := &model.Function{Name: "nonexistent_fn", File: "src/calc.rs"}
-	tm, ok := (&RsFuncMatcher{}).MatchFunc("../../../../../../testdata/rust", fn)
+	tm, ok := (&RsFuncMatcher{}).MatchFunc(testpath.Fixture(t, "rust"), fn)
 	if !ok {
 		t.Fatal("content miss: expected filename fallback to attribute the source file")
 	}
@@ -290,7 +291,7 @@ func TestMatchFuncNilAndContentMiss(t *testing.T) {
 // a bogus absolute TSMA_TREE_SITTER).
 func TestBuildRsTestIndexNoTreeSitter(t *testing.T) {
 	t.Setenv("TSMA_TREE_SITTER", "/nonexistent/tsma-bogus-tree-sitter")
-	if idx := BuildRsTestIndex("../../../../../../testdata/rust", "src/calc.rs"); idx != nil {
+	if idx := BuildRsTestIndex(testpath.Fixture(t, "rust"), "src/calc.rs"); idx != nil {
 		t.Errorf("no tree-sitter: BuildRsTestIndex = %v, want nil", idx)
 	}
 }
@@ -300,7 +301,7 @@ func TestBuildRsTestIndexNoTreeSitter(t *testing.T) {
 func TestBuildRsTestIndexReal(t *testing.T) {
 	rsSkipNoTreeSitter(t)
 
-	idx := BuildRsTestIndex("../../../../../../testdata/rust", "src/calc.rs")
+	idx := BuildRsTestIndex(testpath.Fixture(t, "rust"), "src/calc.rs")
 	if idx == nil {
 		t.Fatal("real build: BuildRsTestIndex = nil, want non-nil index")
 	}
@@ -378,7 +379,7 @@ func TestIngestRsTestsDir(t *testing.T) {
 	// real grammar: ingest the fixture tests/ dir and assert a ref appears.
 	rsSkipNoTreeSitter(t)
 	idx3 := &RsTestIndex{refs: make(map[string][]string)}
-	ingestRsTestsDir(idx3, "../../../../../../testdata/rust", treesitter.ResolveCommand(), treesitter.ResolveGrammar("rust"))
+	ingestRsTestsDir(idx3, testpath.Fixture(t, "rust"), treesitter.ResolveCommand(), treesitter.ResolveGrammar("rust"))
 	if len(idx3.refs["double"]) == 0 {
 		t.Errorf("real tests dir: refs[double] = %v, want non-empty", idx3.refs["double"])
 	}
@@ -388,7 +389,7 @@ func TestIngestRsTestsDir(t *testing.T) {
 func TestIngestRsInFileReal(t *testing.T) {
 	rsSkipNoTreeSitter(t)
 	idx := &RsTestIndex{refs: make(map[string][]string)}
-	abs, err := filepath.Abs("../../../../../../testdata/rust/src/calc.rs")
+	abs, err := filepath.Abs(testpath.Fixture(t, "rust/src/calc.rs"))
 	if err != nil {
 		t.Fatal(err)
 	}

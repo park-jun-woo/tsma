@@ -4,12 +4,12 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
+
+	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/testpath"
 )
 
-const jacocoFixture = "../../../../../../testdata/java/coverage/jacoco.xml"
-
 func TestParseJacoco(t *testing.T) {
-	cov, err := parseJacoco(jacocoFixture)
+	cov, err := parseJacoco(testpath.Fixture(t, "java/coverage/jacoco.xml"))
 	if err != nil {
 		t.Fatalf("parseJacoco: %v", err)
 	}

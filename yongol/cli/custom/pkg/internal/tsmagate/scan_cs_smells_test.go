@@ -5,6 +5,8 @@ import (
 	"os/exec"
 	"path/filepath"
 	"testing"
+
+	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/testpath"
 )
 
 // locateCsTSGate finds a usable tree-sitter CLI + tree-sitter-c-sharp grammar and
@@ -52,7 +54,7 @@ func locateCsTSGate(t *testing.T) bool {
 // unavailable every ScanCs errors and is skipped, yielding no findings.
 func TestScanCsSmellsContinue(t *testing.T) {
 	t.Setenv("TSMA_TREE_SITTER", "/nonexistent/abs/tree-sitter")
-	got := scanCsSmells("../../../../../../testdata/csharp", []string{"Calc.Tests/ReflectionTests.cs"})
+	got := scanCsSmells(testpath.Fixture(t, "csharp"), []string{"Calc.Tests/ReflectionTests.cs"})
 	if len(got) != 0 {
 		t.Errorf("expected no findings when tree-sitter unavailable, got %+v", got)
 	}
@@ -65,7 +67,7 @@ func TestScanCsSmellsAppend(t *testing.T) {
 	if !locateCsTSGate(t) {
 		t.Skip("tree-sitter CLI + c-sharp grammar not available")
 	}
-	got := scanCsSmells("../../../../../../testdata/csharp", []string{
+	got := scanCsSmells(testpath.Fixture(t, "csharp"), []string{
 		"Calc.Tests/ReflectionTests.cs",
 		"Calc.Tests/does_not_exist.cs", // errors -> continue
 	})

@@ -1,9 +1,13 @@
 package coverage
 
-import "testing"
+import (
+	"testing"
+
+	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/testpath"
+)
 
 func TestComputeRsFuncCoverageFullyCovered(t *testing.T) {
-	cov, err := parseLLVMCov(llvmCovFixture)
+	cov, err := parseLLVMCov(testpath.Fixture(t, "rust/coverage/llvm-cov.json"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -19,7 +23,7 @@ func TestComputeRsFuncCoverageFullyCovered(t *testing.T) {
 }
 
 func TestComputeRsFuncCoveragePartial(t *testing.T) {
-	cov, err := parseLLVMCov(llvmCovFixture)
+	cov, err := parseLLVMCov(testpath.Fixture(t, "rust/coverage/llvm-cov.json"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -42,7 +46,7 @@ func TestComputeRsFuncCoverageNilData(t *testing.T) {
 }
 
 func TestComputeRsFuncCoverageFileFoundButNoSegments(t *testing.T) {
-	cov, err := parseLLVMCov(llvmCovFixture)
+	cov, err := parseLLVMCov(testpath.Fixture(t, "rust/coverage/llvm-cov.json"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -61,7 +65,7 @@ func TestComputeRsFuncCoverageFileFoundButNoSegments(t *testing.T) {
 }
 
 func TestComputeRsFuncCoverageUnknownFile(t *testing.T) {
-	cov, err := parseLLVMCov(llvmCovFixture)
+	cov, err := parseLLVMCov(testpath.Fixture(t, "rust/coverage/llvm-cov.json"))
 	if err != nil {
 		t.Fatal(err)
 	}

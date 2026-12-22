@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/model"
+	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/testpath"
 )
 
 // locateJavaTS finds a usable tree-sitter CLI + tree-sitter-java grammar for the
@@ -59,7 +60,7 @@ func TestJavaFuncMatcherContent(t *testing.T) {
 	if !locateJavaTS(t) {
 		t.Skip("tree-sitter CLI + java grammar not available")
 	}
-	root := "../../../../../../testdata/java"
+	root := testpath.Fixture(t, "java")
 	m := &JavaFuncMatcher{}
 
 	cases := []struct {
@@ -94,7 +95,7 @@ func TestJavaFuncMatcherConstructorByNew(t *testing.T) {
 	}
 	m := &JavaFuncMatcher{}
 	fn := model.Function{Name: "Calculator", File: "src/main/java/com/example/calc/Calculator.java"}
-	tm, ok := m.MatchFunc("../../../../../../testdata/java", &fn)
+	tm, ok := m.MatchFunc(testpath.Fixture(t, "java"), &fn)
 	if !ok || len(tm.Files) == 0 {
 		t.Fatalf("constructor not attributed: ok=%v tm=%+v", ok, tm)
 	}

@@ -4,12 +4,12 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
+
+	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/testpath"
 )
 
-const llvmCovFixture = "../../../../../../testdata/rust/coverage/llvm-cov.json"
-
 func TestParseLLVMCov(t *testing.T) {
-	cov, err := parseLLVMCov(llvmCovFixture)
+	cov, err := parseLLVMCov(testpath.Fixture(t, "rust/coverage/llvm-cov.json"))
 	if err != nil {
 		t.Fatalf("parseLLVMCov: %v", err)
 	}

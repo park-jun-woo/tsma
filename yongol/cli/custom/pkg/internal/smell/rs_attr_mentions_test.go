@@ -4,6 +4,7 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/testpath"
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/treesitter"
 )
 
@@ -24,7 +25,7 @@ func rsLocate(t *testing.T) (string, string) {
 // only inside the test scope.
 func TestScanRsCheesePositives(t *testing.T) {
 	rsLocate(t)
-	findings, err := ScanRs(filepath.FromSlash("../../../../../../testdata/rust/src/cheese.rs"))
+	findings, err := ScanRs(filepath.FromSlash(testpath.Fixture(t, "rust/src/cheese.rs")))
 	if err != nil {
 		t.Fatalf("ScanRs: %v", err)
 	}
@@ -45,7 +46,7 @@ func TestScanRsCheesePositives(t *testing.T) {
 // the test module.
 func TestScanRsCalcCleanNoFindings(t *testing.T) {
 	rsLocate(t)
-	findings, err := ScanRs(filepath.FromSlash("../../../../../../testdata/rust/src/calc.rs"))
+	findings, err := ScanRs(filepath.FromSlash(testpath.Fixture(t, "rust/src/calc.rs")))
 	if err != nil {
 		t.Fatalf("ScanRs: %v", err)
 	}
@@ -58,7 +59,7 @@ func TestScanRsCalcCleanNoFindings(t *testing.T) {
 // scope) is also clean.
 func TestScanRsIntegrationClean(t *testing.T) {
 	rsLocate(t)
-	findings, err := ScanRs(filepath.FromSlash("../../../../../../testdata/rust/tests/integration.rs"))
+	findings, err := ScanRs(filepath.FromSlash(testpath.Fixture(t, "rust/tests/integration.rs")))
 	if err != nil {
 		t.Fatalf("ScanRs: %v", err)
 	}

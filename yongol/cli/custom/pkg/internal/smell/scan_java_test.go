@@ -6,6 +6,8 @@ import (
 	"path/filepath"
 	"sort"
 	"testing"
+
+	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/testpath"
 )
 
 // locateJavaSmell finds a usable tree-sitter CLI + tree-sitter-java grammar and
@@ -56,7 +58,7 @@ func TestScanJavaPositive(t *testing.T) {
 	if !locateJavaSmell(t) {
 		t.Skip("tree-sitter CLI + java grammar not available")
 	}
-	findings, err := ScanJava("../../../../../../testdata/java/smell/ReflectionTest.java")
+	findings, err := ScanJava(testpath.Fixture(t, "java/smell/ReflectionTest.java"))
 	if err != nil {
 		t.Fatalf("ScanJava: %v", err)
 	}
@@ -89,7 +91,7 @@ func TestScanJavaNegative(t *testing.T) {
 	if !locateJavaSmell(t) {
 		t.Skip("tree-sitter CLI + java grammar not available")
 	}
-	findings, err := ScanJava("../../../../../../testdata/java/smell/CleanTest.java")
+	findings, err := ScanJava(testpath.Fixture(t, "java/smell/CleanTest.java"))
 	if err != nil {
 		t.Fatalf("ScanJava: %v", err)
 	}

@@ -6,6 +6,8 @@ import (
 	"path/filepath"
 	"sort"
 	"testing"
+
+	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/testpath"
 )
 
 func locateTSSmell(t *testing.T) bool {
@@ -53,7 +55,7 @@ func TestScanTSPositive(t *testing.T) {
 	if !locateTSSmell(t) {
 		t.Skip("tree-sitter CLI + typescript grammar not available")
 	}
-	findings, err := ScanTS("../../../../../../testdata/typescript/smell/cheats.test.ts")
+	findings, err := ScanTS(testpath.Fixture(t, "typescript/smell/cheats.test.ts"))
 	if err != nil {
 		t.Fatalf("ScanTS: %v", err)
 	}
@@ -86,7 +88,7 @@ func TestScanTSNegative(t *testing.T) {
 	if !locateTSSmell(t) {
 		t.Skip("tree-sitter CLI + typescript grammar not available")
 	}
-	findings, err := ScanTS("../../../../../../testdata/typescript/smell/clean.test.ts")
+	findings, err := ScanTS(testpath.Fixture(t, "typescript/smell/clean.test.ts"))
 	if err != nil {
 		t.Fatalf("ScanTS: %v", err)
 	}

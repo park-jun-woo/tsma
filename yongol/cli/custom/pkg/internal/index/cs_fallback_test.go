@@ -1,6 +1,10 @@
 package index
 
-import "testing"
+import (
+	"testing"
+
+	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/testpath"
+)
 
 // TestNewCSharpTreeSitterIndexerFileFallback exercises the injected fileFallback
 // closure (the line-based per-file re-index) directly, proving the legacy
@@ -9,7 +13,7 @@ func TestNewCSharpTreeSitterIndexerFileFallback(t *testing.T) {
 	idx := newCSharpTreeSitterIndexer()
 	funcs := idx.fileFallback(
 		"Calc/Calculator.cs",
-		"../../../../../../testdata/csharp/Calc/Calculator.cs")
+		testpath.Fixture(t, "csharp/Calc/Calculator.cs"))
 	if len(funcs) == 0 {
 		t.Fatal("fileFallback returned no functions for Calculator.cs")
 	}
@@ -36,7 +40,7 @@ func TestCSharpTreeSitterIndexerUnavailableFallback(t *testing.T) {
 	if idx.available() {
 		t.Fatal("indexer should be unavailable with a bogus command")
 	}
-	funcs, err := idx.Index("../../../../../../testdata/csharp")
+	funcs, err := idx.Index(testpath.Fixture(t, "csharp"))
 	if err != nil {
 		t.Fatalf("Index (fallback): %v", err)
 	}

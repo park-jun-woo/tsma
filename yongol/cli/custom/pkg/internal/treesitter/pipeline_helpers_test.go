@@ -5,12 +5,14 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
+
+	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/testpath"
 )
 
 // mathTS returns the absolute path to the shared TypeScript fixture.
 func mathTS(t *testing.T) string {
 	t.Helper()
-	p, err := filepath.Abs(filepath.Join("..", "..", "..", "..", "..", "..", "testdata", "typescript", "src", "math.ts"))
+	p, err := filepath.Abs(testpath.Fixture(t, "typescript/src/math.ts"))
 	if err != nil {
 		t.Fatalf("abs: %v", err)
 	}

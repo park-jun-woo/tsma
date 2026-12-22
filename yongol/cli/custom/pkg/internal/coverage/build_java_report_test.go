@@ -1,9 +1,13 @@
 package coverage
 
-import "testing"
+import (
+	"testing"
+
+	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/testpath"
+)
 
 func TestBuildJavaReportFullyCovered(t *testing.T) {
-	cov, err := parseJacoco(jacocoFixture)
+	cov, err := parseJacoco(testpath.Fixture(t, "java/coverage/jacoco.xml"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -22,7 +26,7 @@ func TestBuildJavaReportFullyCovered(t *testing.T) {
 }
 
 func TestBuildJavaReportPartial(t *testing.T) {
-	cov, err := parseJacoco(jacocoFixture)
+	cov, err := parseJacoco(testpath.Fixture(t, "java/coverage/jacoco.xml"))
 	if err != nil {
 		t.Fatal(err)
 	}

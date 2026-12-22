@@ -1,9 +1,13 @@
 package coverage
 
-import "testing"
+import (
+	"testing"
+
+	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/testpath"
+)
 
 func TestBuildRsReportFullyCovered(t *testing.T) {
-	cov, err := parseLLVMCov(llvmCovFixture)
+	cov, err := parseLLVMCov(testpath.Fixture(t, "rust/coverage/llvm-cov.json"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -22,7 +26,7 @@ func TestBuildRsReportFullyCovered(t *testing.T) {
 }
 
 func TestBuildRsReportPartial(t *testing.T) {
-	cov, err := parseLLVMCov(llvmCovFixture)
+	cov, err := parseLLVMCov(testpath.Fixture(t, "rust/coverage/llvm-cov.json"))
 	if err != nil {
 		t.Fatal(err)
 	}

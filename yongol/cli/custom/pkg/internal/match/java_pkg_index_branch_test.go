@@ -5,6 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/testpath"
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/treesitter"
 )
 
@@ -30,7 +31,7 @@ func writeJavaTestFixture(t *testing.T, dir, name string) string {
 // command=="" guard returns nil (the signal to fall back to filename matching).
 func TestBuildJavaPkgTestIndexNoTreeSitter(t *testing.T) {
 	t.Setenv("TSMA_TREE_SITTER", "/nonexistent/abs/tree-sitter")
-	if idx := BuildJavaPkgTestIndex("../../../../../../testdata/java", "src/main/java/com/example/calc"); idx != nil {
+	if idx := BuildJavaPkgTestIndex(testpath.Fixture(t, "java"), "src/main/java/com/example/calc"); idx != nil {
 		t.Errorf("expected nil index when tree-sitter absent, got %+v", idx)
 	}
 }
@@ -43,7 +44,7 @@ func TestBuildJavaPkgTestIndexSuccessAndEmpty(t *testing.T) {
 		t.Skip("tree-sitter CLI + java grammar not available")
 	}
 
-	idx := BuildJavaPkgTestIndex("../../../../../../testdata/java", "src/main/java/com/example/calc")
+	idx := BuildJavaPkgTestIndex(testpath.Fixture(t, "java"), "src/main/java/com/example/calc")
 	if idx == nil {
 		t.Fatal("expected non-nil index for the calc package")
 	}
@@ -52,7 +53,7 @@ func TestBuildJavaPkgTestIndexSuccessAndEmpty(t *testing.T) {
 	}
 
 	// A source package whose test mirror dir does not exist -> empty -> nil.
-	if got := BuildJavaPkgTestIndex("../../../../../../testdata/java", "src/main/java/com/example/missingpkg"); got != nil {
+	if got := BuildJavaPkgTestIndex(testpath.Fixture(t, "java"), "src/main/java/com/example/missingpkg"); got != nil {
 		t.Errorf("expected nil for missing test mirror, got %+v", got)
 	}
 }

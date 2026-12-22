@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/model"
+	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/testpath"
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/treesitter"
 )
 
@@ -33,7 +34,7 @@ func writeCsTestFixture(t *testing.T, dir, name string) string {
 // guard returns nil (signal to fall back to filename matching).
 func TestBuildCsPkgTestIndexNoTreeSitter(t *testing.T) {
 	t.Setenv("TSMA_TREE_SITTER", "/nonexistent/abs/tree-sitter")
-	if idx := BuildCsPkgTestIndex("../../../../../../testdata/csharp", "Calc"); idx != nil {
+	if idx := BuildCsPkgTestIndex(testpath.Fixture(t, "csharp"), "Calc"); idx != nil {
 		t.Errorf("expected nil index when tree-sitter absent, got %+v", idx)
 	}
 }
@@ -46,7 +47,7 @@ func TestBuildCsPkgTestIndexSuccessAndEmpty(t *testing.T) {
 		t.Skip("tree-sitter CLI + c-sharp grammar not available")
 	}
 
-	idx := BuildCsPkgTestIndex("../../../../../../testdata/csharp", "Calc")
+	idx := BuildCsPkgTestIndex(testpath.Fixture(t, "csharp"), "Calc")
 	if idx == nil {
 		t.Fatal("expected non-nil index for the Calc package")
 	}
@@ -55,7 +56,7 @@ func TestBuildCsPkgTestIndexSuccessAndEmpty(t *testing.T) {
 	}
 
 	// A source package whose test mirror dir does not exist -> empty -> nil.
-	if got := BuildCsPkgTestIndex("../../../../../../testdata/csharp", "Missing"); got != nil {
+	if got := BuildCsPkgTestIndex(testpath.Fixture(t, "csharp"), "Missing"); got != nil {
 		t.Errorf("expected nil for missing test mirror, got %+v", got)
 	}
 }
@@ -129,7 +130,7 @@ func TestIngestCsTestFileSuccess(t *testing.T) {
 // in the parallel *.Tests project) and not-found branches against the testdata
 // layout — pure os.Stat filename matching, no CLI needed.
 func TestCsFilenameFallback(t *testing.T) {
-	root := "../../../../../../testdata/csharp"
+	root := testpath.Fixture(t, "csharp")
 
 	// Found: Calc/Calculator.cs -> Calc.Tests/CalculatorTests.cs.
 	fn := &model.Function{Name: "Classify", File: "Calc/Calculator.cs"}
@@ -158,21 +159,21 @@ func TestCsFuncMatcherMatchBranches(t *testing.T) {
 	m := &CsFuncMatcher{}
 
 	// nil function.
-	if _, ok := m.MatchFunc("../../../../../../testdata/csharp", nil); ok {
+	if _, ok := m.MatchFunc(testpath.Fixture(t, "csharp"), nil); ok {
 		t.Error("nil function should report not found")
 	}
 
 	// Force idx==nil (no tree-sitter) -> filename fallback found.
 	t.Setenv("TSMA_TREE_SITTER", "/nonexistent/abs/tree-sitter")
 	fn := &model.Function{Name: "Classify", File: "Calc/Calculator.cs"}
-	tm, ok := m.MatchFunc("../../../../../../testdata/csharp", fn)
+	tm, ok := m.MatchFunc(testpath.Fixture(t, "csharp"), fn)
 	if !ok || len(tm.Files) != 1 || filepath.ToSlash(tm.Files[0]) != "Calc.Tests/CalculatorTests.cs" {
 		t.Errorf("fallback path: ok=%v tm=%+v", ok, tm)
 	}
 
 	// idx==nil and no test mirror -> not found.
 	missing := &model.Function{Name: "x", File: "Calc/Nonexistent.cs"}
-	if _, ok := m.MatchFunc("../../../../../../testdata/csharp", missing); ok {
+	if _, ok := m.MatchFunc(testpath.Fixture(t, "csharp"), missing); ok {
 		t.Error("no mirror should report not found")
 	}
 }

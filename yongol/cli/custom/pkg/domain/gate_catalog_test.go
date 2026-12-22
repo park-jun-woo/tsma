@@ -4,20 +4,17 @@ package domain
 
 import (
 	"os"
+	"path/filepath"
 	"regexp"
 	"strings"
 	"testing"
 
+	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/testpath"
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/tsmagate"
 )
 
 func TestGateCatalog(t *testing.T) {
-	data, err := os.ReadFile("../../../services/quest/Gate.md")
-	if os.IsNotExist(err) {
-		if _, e := os.Stat("../../cmd/tsma"); e == nil {
-			t.Skip("source-only catalog")
-		}
-	}
+	data, err := os.ReadFile(filepath.Join(testpath.Root(t), "yongol/cli/services/quest/Gate.md"))
 	if err != nil {
 		t.Fatal(err)
 	}

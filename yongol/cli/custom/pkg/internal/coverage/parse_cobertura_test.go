@@ -4,12 +4,12 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
+
+	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/testpath"
 )
 
-const coberturaFixture = "../../../../../../testdata/csharp/coverage/cobertura.xml"
-
 func TestParseCobertura(t *testing.T) {
-	cov, err := parseCobertura(coberturaFixture)
+	cov, err := parseCobertura(testpath.Fixture(t, "csharp/coverage/cobertura.xml"))
 	if err != nil {
 		t.Fatalf("parseCobertura: %v", err)
 	}
