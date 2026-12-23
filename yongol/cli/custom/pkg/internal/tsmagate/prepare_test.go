@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/park-jun-woo/tomun/pkg/quest"
+	"github.com/park-jun-woo/reins/pkg/quest"
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/model"
 )
 
@@ -121,7 +121,7 @@ func TestPrepare_BrokenTestFileScanSkipped(t *testing.T) {
 }
 
 func TestPrepare_ManualModeIgnoresRaw(t *testing.T) {
-	// Manual mode (auto=false, as tomun passes for next/submit): raw is a complete
+	// Manual mode (auto=false, as reins passes for next/submit): raw is a complete
 	// covering test, but the disk-truth contract means Prepare must NOT write it to
 	// disk. With no test on disk the function is unattributed, so this is TestFailed
 	// ("no test file attributed") — and crucially classify_test.go is never created.

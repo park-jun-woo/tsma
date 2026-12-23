@@ -6,7 +6,7 @@ package tsmagate
 import (
 	"testing"
 
-	"github.com/park-jun-woo/tomun/pkg/quest"
+	"github.com/park-jun-woo/reins/pkg/quest"
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/model"
 )
 
@@ -38,7 +38,7 @@ func TestBuildItem_StripsAndSnapshots(t *testing.T) {
 	if p.Lang != "go" || p.Root != "/root" {
 		t.Errorf("payload lang=%q root=%q, want go /root", p.Lang, p.Root)
 	}
-	// Runtime fields tomun owns are zeroed at build time.
+	// Runtime fields reins owns are zeroed at build time.
 	if p.Fn.Status != "" || p.Fn.Attempt != 0 || p.Fn.CoveragePct != 0 || p.Fn.TestMtime != "" || p.Fn.FailOutput != "" {
 		t.Errorf("runtime fields not stripped: %+v", p.Fn)
 	}

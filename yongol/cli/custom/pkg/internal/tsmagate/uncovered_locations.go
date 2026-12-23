@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/park-jun-woo/tomun/pkg/gate"
+	"github.com/park-jun-woo/reins/pkg/gate"
 )
 
 // uncoveredLocations joins the uncovered branch "file:line" locations (capped) so

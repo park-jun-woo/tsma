@@ -1,5 +1,5 @@
 //ff:func feature=gate type=helper control=sequence
-//ff:what Bind the tsma quest definition and generation options to the shared tomun workflow
+//ff:what Bind the tsma quest definition and generation options to the shared reins workflow
 package domain
 
 import (

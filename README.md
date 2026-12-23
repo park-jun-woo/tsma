@@ -4,7 +4,7 @@
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![skills.sh](https://skills.sh/b/park-jun-woo/tsma)](https://skills.sh/park-jun-woo/tsma)
 
-[Tomun](https://github.com/park-jun-woo/tomun)의 결정적 퀘스트 게이트로 기존 코드의 회귀를 막습니다. 함수를 색인해 누락된 테스트를 찾고 분기 커버리지를 측정합니다. LLM 에이전트가 함수별로 테스트를 작성하며 무인 반복 실행도 지원합니다.
+[reins](https://github.com/park-jun-woo/reins)의 결정적 퀘스트 게이트로 기존 코드의 회귀를 막습니다. 함수를 색인해 누락된 테스트를 찾고 분기 커버리지를 측정합니다. LLM 에이전트가 함수별로 테스트를 작성하며 무인 반복 실행도 지원합니다.
 
 ## 주요 기능
 
@@ -22,7 +22,7 @@ npx skills add park-jun-woo/tsma
 
 ## 용골 CLI 빌드
 
-Go 1.27.5 이상과 상속한 OpenCLI의 `metadata.version` 재정의를 지원하는 `yongl`을 준비합니다. `park-jun-woo/` 아래에 tsma와 Tomun을 나란히 두고 `../../tangine/tangine`에 Tangine 저장소를 둡니다. tsma 루트에서 실행하면 생성 디렉터리가 교체됩니다.
+Go 1.27.5 이상과 상속한 OpenCLI의 `metadata.version` 재정의를 지원하는 `yongl`을 준비합니다. `park-jun-woo/` 아래에 tsma와 reins를 나란히 두고 `../../tangine/tangine`에 Tangine 저장소를 둡니다. tsma 루트에서 실행하면 생성 디렉터리가 교체됩니다.
 
 ```bash
 yongl check yongol
@@ -33,7 +33,7 @@ tsma --version  # tsma version 0.8.1
 tsma --help
 ```
 
-[매니페스트](yongol/manifest.yaml)는 Tomun의 명령과 업무를 상속합니다. [Gate.md](yongol/cli/services/quest/Gate.md)에서 `submit`과 `loop`가 공유하는 `제출 통과` 사안을 구현합니다. [Go 코드](yongol/cli/custom/pkg/domain/)는 측정과 검출을 실행하고 판정 기록을 재시도 피드백으로 변환합니다.
+[매니페스트](yongol/manifest.yaml)는 reins의 명령과 업무를 상속합니다. [Gate.md](yongol/cli/services/quest/Gate.md)에서 `submit`과 `loop`가 공유하는 `제출 통과` 사안을 구현합니다. [Go 코드](yongol/cli/custom/pkg/domain/)는 측정과 검출을 실행하고 판정 기록을 재시도 피드백으로 변환합니다.
 
 ### 시험 실행
 
@@ -218,7 +218,7 @@ cmd/legacy/main.go
 
 **직접 실행** `tsma scan .` 후 `tsma status`가 완료될 때까지 `tsma next`, 테스트 작성, `tsma submit --key <key> --in <file>`을 반복합니다.
 
-## Tomun 도입 전 보고서
+## reins 도입 전 보고서
 
 - [REPORT.md](REPORT.md) tsma 자체 테스트(함수 115개, PASS 87, DONE 28, 커버리지 95%)
 - [REPORT.juicer.md](REPORT.juicer.md) juicer 테스트(함수 140개, PASS 114, DONE 26, 커버리지 96%)

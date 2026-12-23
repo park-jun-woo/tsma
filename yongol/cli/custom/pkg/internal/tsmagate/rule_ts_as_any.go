@@ -1,8 +1,8 @@
 package tsmagate
 
 import (
-	"github.com/park-jun-woo/tomun/pkg/gate"
-	"github.com/park-jun-woo/tomun/pkg/quest"
+	"github.com/park-jun-woo/reins/pkg/gate"
+	"github.com/park-jun-woo/reins/pkg/quest"
 )
 
 // tsAsAnyInTest fires (LevelReview) when a matched TS test bypasses a private

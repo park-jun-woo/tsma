@@ -1,13 +1,13 @@
 //ff:func feature=gate type=helper control=sequence level=error
-//ff:what Prepare: 부작용 격리 지점. payload에서 함수를 복원→(loop 모드면 raw=생성테스트를 디스크에 기록)→테스트 재매칭(match.NewFuncMatcher)→테스트 실행(runner.NewRunner.Run)→통과 시 커버리지 측정(coverage.NewChecker.Check)→결과를 measurement으로 묶어 gate.Context에 실어 반환한다. 실행 모드는 tomun이 넘겨주는 auto 인자(loop 자동=true, 수동 next/submit=false; 구 quest.MetaLoop 대체). 수동 submit(auto=false)은 raw를 무시하고 디스크-truth만 재측정; loop(auto=true)는 정제→경로도출→쓰기 후 합류한다. 테스트 실패/측정/쓰기 에러는 measurement.TestFailed 플래그로 표현(룰이 발화하도록; short verdict 단락 대신 Rules 경유로 RootCause 보존).
+//ff:what Prepare: 부작용 격리 지점. payload에서 함수를 복원→(loop 모드면 raw=생성테스트를 디스크에 기록)→테스트 재매칭(match.NewFuncMatcher)→테스트 실행(runner.NewRunner.Run)→통과 시 커버리지 측정(coverage.NewChecker.Check)→결과를 measurement으로 묶어 gate.Context에 실어 반환한다. 실행 모드는 reins가 넘겨주는 auto 인자(loop 자동=true, 수동 next/submit=false; 구 quest.MetaLoop 대체). 수동 submit(auto=false)은 raw를 무시하고 디스크-truth만 재측정; loop(auto=true)는 정제→경로도출→쓰기 후 합류한다. 테스트 실패/측정/쓰기 에러는 measurement.TestFailed 플래그로 표현(룰이 발화하도록; short verdict 단락 대신 Rules 경유로 RootCause 보존).
 
 package tsmagate
 
 import (
 	"fmt"
 
-	"github.com/park-jun-woo/tomun/pkg/gate"
-	"github.com/park-jun-woo/tomun/pkg/quest"
+	"github.com/park-jun-woo/reins/pkg/gate"
+	"github.com/park-jun-woo/reins/pkg/quest"
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/coverage"
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/match"
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/runner"
@@ -24,7 +24,7 @@ import (
 // measurement.TestFailed (G-001) so the tests-must-pass rule fires; otherwise the
 // branch-coverage Report drives the coverage gate. No short verdict is returned —
 // even a broken build flows through Rules so Verdict.RootCause names the rule.
-// The MaxTries→DONE auto-accept (rulebook G-003) is the tomun ratchet's job, not
+// The MaxTries→DONE auto-accept (rulebook G-003) is the reins ratchet's job, not
 // a rule's, so Prepare never decides DONE.
 func (d *Definition) Prepare(s *quest.Session, it *quest.Item, raw []byte, auto bool) (gate.Context, *quest.Verdict, error) {
 	var p funcPayload
@@ -47,7 +47,7 @@ func (d *Definition) Prepare(s *quest.Session, it *quest.Item, raw []byte, auto 
 
 	m := &measurement{FuncName: fn.QualifiedName}
 
-	// Loop mode only (auto==true when tomun drives the `loop` command's internal
+	// Loop mode only (auto==true when reins drives the `loop` command's internal
 	// tick): raw is the LLM-generated test file and must reach disk before
 	// measurement, otherwise coverage never changes and every retry FAILs
 	// identically until MaxTries locks DONE (improvement 0). Manual submit

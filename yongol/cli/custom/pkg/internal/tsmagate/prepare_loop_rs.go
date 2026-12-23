@@ -2,7 +2,7 @@
 //ff:what prepareLoopRs: the Rust loop's measurement pipeline (D5, confirmed strategy ③ — in-file #[cfg(test)] mod injection + terminal rollback; the prepareLoopGo mirror for Rust's in-file convention). Sanitizes+tidies the generated raw, checks for truncation via brace balance (C3: TestFailed+Truncated, nothing written), rejects a block declaring no #[test] fn (C1 — nothing would run), injects the mod into the REAL source file (backing the original first), scans the injected source for escape-hatch smells, and measures via the Rust runner/checker (plain `cargo test` + llvm-cov; vacuous-pass guard in measureLoop downgrades a 0%-coverage pass). finalizeRsBacking is deferred so the source is rolled back on every non-terminal result AND on a panic (panic-safe restore), and kept only at a terminal pass. cargo absence makes measureLoop a clean TestFailed (the documented e2e skip-gate); the injection/rollback/backing logic is pure and unit-tested.
 package tsmagate
 
-import "github.com/park-jun-woo/tomun/pkg/quest"
+import "github.com/park-jun-woo/reins/pkg/quest"
 
 // prepareLoopRs runs the Rust loop's in-file measurement. A truncated or
 // test-less generation is rejected before any disk write; otherwise the generated

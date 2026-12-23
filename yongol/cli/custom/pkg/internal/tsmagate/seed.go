@@ -1,5 +1,5 @@
 //ff:func feature=gate type=command control=sequence level=error
-//ff:what Seed: 입력 디렉터리에서 언어를 판별(detect.Detect)하고 함수 목록을 인덱싱(index.NewIndexer.Index)해 함수마다 quest.Item을 만든다. Item.Key=QualifiedName, payload에 lang/root/함수위치를 스냅샷(Status/Attempt 제외 — tomun Item.State/Tries 소유). rulebook E-* 인덱싱 규칙은 인덱서 내부에 그대로 보존된다.
+//ff:what Seed: 입력 디렉터리에서 언어를 판별(detect.Detect)하고 함수 목록을 인덱싱(index.NewIndexer.Index)해 함수마다 quest.Item을 만든다. Item.Key=QualifiedName, payload에 lang/root/함수위치를 스냅샷(Status/Attempt 제외 — reins Item.State/Tries 소유). rulebook E-* 인덱싱 규칙은 인덱서 내부에 그대로 보존된다.
 
 package tsmagate
 
@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"path/filepath"
 
-	"github.com/park-jun-woo/tomun/pkg/quest"
+	"github.com/park-jun-woo/reins/pkg/quest"
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/detect"
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/index"
 )

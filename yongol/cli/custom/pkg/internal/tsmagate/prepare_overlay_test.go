@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/park-jun-woo/tomun/pkg/gate"
-	"github.com/park-jun-woo/tomun/pkg/quest"
+	"github.com/park-jun-woo/reins/pkg/gate"
+	"github.com/park-jun-woo/reins/pkg/quest"
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/model"
 )
 
@@ -32,7 +32,7 @@ func pkgDirEntries(t *testing.T, root string) []string {
 
 // loopSession returns a plain session for Prepare's session argument. The loop
 // (auto) mode that drives Prepare's Go overlay branch is passed as the auto=true
-// argument at each call site (tomun v0.3.1 run-mode seam; the old quest.MetaLoop
+// argument at each call site (reins v0.3.1 run-mode seam; the old quest.MetaLoop
 // flag was removed in v0.3.0).
 func loopSession() *quest.Session {
 	return quest.New()

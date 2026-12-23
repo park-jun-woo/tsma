@@ -1,11 +1,11 @@
 //ff:func feature=gate type=helper control=sequence
-//ff:what Convert the already evaluated submission case to a tomun verdict
+//ff:what Convert the already evaluated submission case to a reins verdict
 package domain
 
 import (
 	"fmt"
 
-	"github.com/park-jun-woo/tomun/pkg/gate"
+	"github.com/park-jun-woo/reins/pkg/gate"
 	"github.com/tangine/tangine/go/pkg/tangine"
 )
 

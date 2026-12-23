@@ -3,8 +3,8 @@ package tsmagate
 import (
 	"fmt"
 
-	"github.com/park-jun-woo/tomun/pkg/gate"
-	"github.com/park-jun-woo/tomun/pkg/quest"
+	"github.com/park-jun-woo/reins/pkg/gate"
+	"github.com/park-jun-woo/reins/pkg/quest"
 )
 
 // branchCoverageBelow100 is the central tsma gate (rulebook G-002/G-004). It
