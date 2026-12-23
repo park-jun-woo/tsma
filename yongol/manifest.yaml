@@ -1,9 +1,9 @@
-extends: ../../reins/yongol
+extends: ../../tomun/yongol
 apiVersion: yongol/v1
 kind: Project
 metadata:
   name: tsma
-  version: "0.8.0"
+  version: "0.8.1"
 roles: []
 backend:
   module: github.com/park-jun-woo/tsma/yongol/cli/custom

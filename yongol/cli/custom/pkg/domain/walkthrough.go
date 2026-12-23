@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/park-jun-woo/reins/pkg/quest"
+	"github.com/park-jun-woo/tomun/pkg/quest"
 )
 
 func walkthrough(v quest.Verdict) string {

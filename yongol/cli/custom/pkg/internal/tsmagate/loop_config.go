@@ -3,9 +3,9 @@
 
 package tsmagate
 
-import "github.com/park-jun-woo/reins/pkg/cli"
+import "github.com/park-jun-woo/tomun/pkg/cli"
 
-// LoopOptions returns the reins loop configuration for tsma: a strong default
+// LoopOptions returns the tomun loop configuration for tsma: a strong default
 // model (tsma targets 100% branch coverage), a system prompt that pins the output
 // to a single complete _test.go file with no prose or fences, and per-RootCause
 // coaching keyed to tsma's two FAIL rules. Escalate is left nil (single-backend

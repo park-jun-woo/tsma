@@ -8,7 +8,7 @@
 /bugs/
 /bak/
 /files/
-# reins 런타임 산출물
+# tomun 런타임 산출물
 /session.json
 /tsma-results.jsonl
 # 테스트 픽스처(로컬 전용)

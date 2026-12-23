@@ -5,8 +5,8 @@ package domain
 import (
 	"testing"
 
-	"github.com/park-jun-woo/reins/pkg/gate"
-	"github.com/park-jun-woo/reins/pkg/quest"
+	"github.com/park-jun-woo/tomun/pkg/gate"
+	"github.com/park-jun-woo/tomun/pkg/quest"
 	"github.com/tangine/tangine/go/pkg/tangine"
 )
 

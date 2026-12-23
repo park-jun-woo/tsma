@@ -1,5 +1,5 @@
 //ff:func feature=gate type=helper control=sequence level=error
-//ff:what Render: 한 함수에 대한 생성형 테스트-작성 프롬프트를 문자열로 반환(read-only, s.Meta 변경 금지). 언어·함수 풀네임/시그니처·패키지명·소스 본문(file:line)·기존 테스트(있으면)를 1회용 컨텍스트로 실어 "완전한 _test.go를 작성하라"고 지시한다. loop가 이 출력을 backend.Complete의 user 프롬프트로 쓴다(미커버 file:line은 reins가 FAIL 피드백으로 따로 덧붙이므로 중복 주지 않음). 매칭된 테스트 파일·오명명 rename 힌트도 안내(파일 읽기만, 부작용 없음).
+//ff:what Render: 한 함수에 대한 생성형 테스트-작성 프롬프트를 문자열로 반환(read-only, s.Meta 변경 금지). 언어·함수 풀네임/시그니처·패키지명·소스 본문(file:line)·기존 테스트(있으면)를 1회용 컨텍스트로 실어 "완전한 _test.go를 작성하라"고 지시한다. loop가 이 출력을 backend.Complete의 user 프롬프트로 쓴다(미커버 file:line은 tomun이 FAIL 피드백으로 따로 덧붙이므로 중복 주지 않음). 매칭된 테스트 파일·오명명 rename 힌트도 안내(파일 읽기만, 부작용 없음).
 
 package tsmagate
 
@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/park-jun-woo/reins/pkg/quest"
+	"github.com/park-jun-woo/tomun/pkg/quest"
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/match"
 )
 
@@ -16,7 +16,7 @@ import (
 // read-only: it reads the source/test files to assemble one-shot context (the
 // function's body, its package, and any existing test) but never runs tests,
 // never mutates s.Meta, and never writes disk. The loop feeds this string to the
-// LLM backend as the user prompt; on retry, reins appends the uncovered file:line
+// LLM backend as the user prompt; on retry, tomun appends the uncovered file:line
 // feedback (renderVerdictText) itself, so Render deliberately does not enumerate
 // uncovered lines (no double exposure).
 func (d *Definition) Render(s *quest.Session, it *quest.Item) (string, error) {

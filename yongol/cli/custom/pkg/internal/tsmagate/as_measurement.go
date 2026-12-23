@@ -3,7 +3,7 @@
 
 package tsmagate
 
-import "github.com/park-jun-woo/reins/pkg/gate"
+import "github.com/park-jun-woo/tomun/pkg/gate"
 
 // asMeasurement recovers the Prepare result from a gate.Context. A non-measurement
 // submission (defensive) reports "no measurement" so a rule fails loud rather than

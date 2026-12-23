@@ -5,7 +5,7 @@ package domain
 import (
 	"fmt"
 
-	"github.com/park-jun-woo/reins/pkg/gate"
+	"github.com/park-jun-woo/tomun/pkg/gate"
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/tsmagate"
 	"github.com/tangine/tangine/go/pkg/tangine"
 )

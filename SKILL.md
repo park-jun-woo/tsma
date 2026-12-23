@@ -1,15 +1,15 @@
 ---
 name: tsma
-description: Test coverage ratchet for Go, TypeScript, Python, Rust, Java, and C#. Built on the reins deterministic quest gate, indexes every function, detects missing tests, measures branch coverage, and drives LLM agents to fill gaps — one function at a time or in an unattended loop. Use this skill when writing unit tests for legacy codebases, measuring test coverage, or running test-generation loops with LLM agents. Triggers on tasks involving tsma commands, test coverage improvement, or missing test detection.
+description: Test coverage ratchet for Go, TypeScript, Python, Rust, Java, and C#. Built on the Tomun deterministic quest gate, indexes every function, detects missing tests, measures branch coverage, and drives LLM agents to fill gaps — one function at a time or in an unattended loop. Use this skill when writing unit tests for legacy codebases, measuring test coverage, or running test-generation loops with LLM agents. Triggers on tasks involving tsma commands, test coverage improvement, or missing test detection.
 license: MIT
 metadata:
   author: park-jun-woo
-  version: "0.8.0"
+  version: "0.8.1"
 ---
 
 # tsma — Test Coverage Ratchet for LLM Agents
 
-tsma indexes every function in a codebase, detects missing tests, measures branch coverage, and drives an LLM agent to fill the gaps. Built on the [reins](https://github.com/park-jun-woo/reins) deterministic quest gate — generation is probabilistic, verification is deterministic. Once a function reaches 100% branch coverage, PASS is locked and irreversible.
+tsma indexes every function in a codebase, detects missing tests, measures branch coverage, and drives an LLM agent to fill the gaps. Built on the [Tomun](https://github.com/park-jun-woo/tomun) deterministic quest gate — generation is probabilistic, verification is deterministic. Once a function reaches 100% branch coverage, PASS is locked and irreversible.
 
 ## When to Use This Skill
 
@@ -25,7 +25,7 @@ yongl gen yongol artifacts
 (cd artifacts/backend && GOWORK=off go install ./cmd/tsma)
 ```
 
-**Prerequisites:** Go 1.27.5+, yongl with inherited CLI version overrides, a sibling reins checkout and Tangine at `../../tangine/tangine`. Optional: `tree-sitter` CLI for enhanced indexing (set `TSMA_TREE_SITTER` to override the binary path; without it tsma falls back to line-based indexing).
+**Prerequisites:** Go 1.27.5+, yongl with inherited CLI version overrides, a sibling Tomun checkout and Tangine at `../../tangine/tangine`. Optional: `tree-sitter` CLI for enhanced indexing (set `TSMA_TREE_SITTER` to override the binary path; without it tsma falls back to line-based indexing).
 
 ## Quick Start
 
@@ -141,7 +141,7 @@ The loop for each TODO function:
 
 **Authority asymmetry:** the LLM only generates. Only the deterministic gate locks PASS. The loop calls the same gate path as `submit` — feedback parity is guaranteed.
 
-**Supported backends:** `claude:<model>`, `ollama:<model>`, `xai:<model>`, `gemini:<model>`, `grok:<model>`, `codex:<model>`, `geminicli:<model>`. See the [reins manual](https://github.com/park-jun-woo/reins) for backend details.
+**Supported backends:** `claude:<model>`, `ollama:<model>`, `xai:<model>`, `gemini:<model>`, `grok:<model>`, `codex:<model>`, `geminicli:<model>`. See the [Tomun manual](https://github.com/park-jun-woo/tomun) for backend details.
 
 ## Why Some Functions Can't Reach 100%
 

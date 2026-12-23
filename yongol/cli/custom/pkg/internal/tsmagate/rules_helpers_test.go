@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/park-jun-woo/reins/pkg/gate"
+	"github.com/park-jun-woo/tomun/pkg/gate"
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/coverage"
 	"github.com/park-jun-woo/tsma/yongol/cli/custom/pkg/internal/smell"
 )

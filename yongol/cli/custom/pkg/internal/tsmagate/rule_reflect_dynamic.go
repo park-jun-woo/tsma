@@ -1,8 +1,8 @@
 package tsmagate
 
 import (
-	"github.com/park-jun-woo/reins/pkg/gate"
-	"github.com/park-jun-woo/reins/pkg/quest"
+	"github.com/park-jun-woo/tomun/pkg/gate"
+	"github.com/park-jun-woo/tomun/pkg/quest"
 )
 
 // reflectDynamicInTest fires (LevelReview) when a matched test reaches private

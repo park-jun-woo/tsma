@@ -1,8 +1,8 @@
 package tsmagate
 
 import (
-	"github.com/park-jun-woo/reins/pkg/gate"
-	"github.com/park-jun-woo/reins/pkg/quest"
+	"github.com/park-jun-woo/tomun/pkg/gate"
+	"github.com/park-jun-woo/tomun/pkg/quest"
 )
 
 // javaSetAccessibleInTest fires (LevelReview) when a matched Java test forces

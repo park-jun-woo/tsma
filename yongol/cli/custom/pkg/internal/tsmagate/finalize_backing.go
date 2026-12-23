@@ -3,7 +3,7 @@
 package tsmagate
 
 import (
-	"github.com/park-jun-woo/reins/pkg/quest"
+	"github.com/park-jun-woo/tomun/pkg/quest"
 )
 
 // finalizeBacking handles the overlay backing once measured (C2). When the result

@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/park-jun-woo/reins/pkg/llm"
+	"github.com/park-jun-woo/tomun/pkg/llm"
 )
 
 // pyToolsAvailable reports whether python3 with pytest and coverage is usable,

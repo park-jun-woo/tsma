@@ -2,7 +2,7 @@
 //ff:what finalizePyBacking: the Python analogue of finalizeTSBacking. On a terminal pass (shouldMaterialize) it promotes the ORIGINAL src to the canonical test path; then, on every path, it removes the .tsma/test backing scratch. Reuses cleanupBacking (the extra overlay.json remove is a harmless no-op for Python).
 package tsmagate
 
-import "github.com/park-jun-woo/reins/pkg/quest"
+import "github.com/park-jun-woo/tomun/pkg/quest"
 
 // finalizePyBacking promotes the original src to disk on a terminal pass and
 // always sweeps the .tsma/test backing afterward.

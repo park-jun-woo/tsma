@@ -2,7 +2,7 @@
 //ff:what prepareLoopGo: Go 루프 분기의 비침습 측정 파이프라인(C2/C3). 생성 raw를 sanitize+tidy→go/parser 파싱(실패=잘림 C3: TestFailed+Truncated, 파일 미기록)→AST에서 테스트함수 직접 추출→잘못된 테스트명(go test가 무시할 TestXxx 위반)이면 측정 전 reject(C1 보강)→backing(.tsma/test) 기록 + 가상경로 overlay TestMatch 직접 구성(MatchFunc 우회)→smell은 backing 직접 스캔→runner/checker가 -overlay -vet=off로 소스 트리 무침습 측정→종결 처리(materialize 후/실패 후 backing·overlay JSON 정리, C2)는 finalizeBacking. measurement를 돌려준다.
 package tsmagate
 
-import "github.com/park-jun-woo/reins/pkg/quest"
+import "github.com/park-jun-woo/tomun/pkg/quest"
 
 // prepareLoopGo runs the Go loop's non-invasive measurement pipeline (C2/C3). It
 // sanitizes+tidies the generated source, parses it (a parse failure is a
