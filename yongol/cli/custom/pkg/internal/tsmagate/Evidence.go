@@ -4,7 +4,7 @@ package tsmagate
 
 import (
 	tangine "github.com/tangine/tangine/go/pkg/tangine"
-	판단 "github.com/tangine/tangstd/go/expression"
+	판단 "github.com/tangine/tangstd/go/pkg/expression"
 )
 
 func CheckingCoverageGap(ctx tangine.Context, backing tangine.Backing) (float64, any) {
