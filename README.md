@@ -1,6 +1,6 @@
 # tsma
 
-[![Version](https://img.shields.io/badge/version-v0.8.1-blue.svg)](https://github.com/park-jun-woo/tsma/releases)
+[![Version](https://img.shields.io/badge/version-v0.8.2-blue.svg)](https://github.com/park-jun-woo/tsma/releases)
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![skills.sh](https://skills.sh/b/park-jun-woo/tsma)](https://skills.sh/park-jun-woo/tsma)
 
@@ -29,7 +29,7 @@ yongl check yongol
 yongl gen yongol artifacts
 (cd artifacts/backend && go build -o ../tsma ./cmd/tsma)
 export PATH="$PWD/artifacts:$PATH"
-tsma --version  # tsma version 0.8.1
+tsma --version  # tsma version 0.8.2
 tsma --help
 ```
 
